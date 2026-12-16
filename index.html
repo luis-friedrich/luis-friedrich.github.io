@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luis Friedrich, Produktionsassistenz und Schnitt, Hamburg</title>
+<meta name="description" content="Luis Friedrich aus Hamburg: Produktionsassistenz am Set, Videoschnitt und eigene Kurzfilme.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a0c0c">
+<link rel="icon" href="favicon.svg">
+<link rel="preload" href="schriften/Federo-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="stil.css">
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("bewegt")</script>
+</head>
+<body>
+<a class="sprung" href="#set">Zum Inhalt</a>
+<nav aria-label="Hauptmenü">
+  <a class="marke" href="#anfang">Luis Friedrich</a>
+  <span>
+    <a href="#set">Set</a>
+    <a href="#film">Film</a>
+    <a href="#schnitt">Schnitt</a>
+    <a href="#ich">Ich</a>
+    <a href="#kontakt">Kontakt</a>
+  </span>
+</nav>
+
+<!-- 1. Die erste Szene des Kurzfilms läuft von selbst -->
+<header class="gang" id="anfang">
+  <div class="buehne">
+    <img class="standbild" src="medien/standbild.webp" alt="">
+    <video id="start" autoplay muted loop playsinline aria-label="Szene aus dem Kurzfilm Communication Difficulties: Ein Mann im Anzug geht nachts durch eine nasse Neonstraße und raucht"></video>
+    <h1><span id="vor">Luis</span> <span id="nach">Friedrich</span></h1>
+    <p class="untertitel" id="untertitel">Hallo, ich bin Luis. Am Set packe ich überall mit an.</p>
+    <button id="halt" type="button" hidden>Anhalten</button>
+  </div>
+</header>
+
+<main>
+<!-- 2. Die Lampe folgt der Maus -->
+<section class="set" id="set">
+  <h2>Am Set</h2>
+
+  <!-- NEUER DREH: diesen article-Block kopieren und oben einfügen (neuester zuerst) -->
+  <article class="dreh">
+    <p class="lampe">Beim Aufbau geholfen, beim Licht, bei der Kamera. Und&nbsp;Kaffee für die Kunden gemacht.</p>
+    <div class="angaben">
+      <h3>Werbespot, Food</h3>
+      <p>Production Assistant<br>1 Aufbautag, 2 Drehtage</p>
+      <p>13. bis 15. Dezember 2026<br>Hamburg</p>
+      <p class="leise">Kunde und Produktion nenne ich, sobald der Spot läuft.</p>
+    </div>
+  </article>
+  <!-- ENDE DREH -->
+</section>
+
+<!-- 3. Der Filmstreifen läuft von selbst und lässt sich ziehen -->
+<section class="film" id="film">
+  <canvas class="schein" id="schein" width="32" height="18" aria-hidden="true"></canvas>
+  <div class="titel">
+    <h2 lang="en">Communication Difficulties</h2>
+    <div>
+      <p>Ein italienischer Mafioso soll in Seoul etwas für seinen Boss abholen. Der Fischhändler versteht kein Wort.</p>
+      <p class="leise">Kurzfilm, 2026, gerade in Postproduktion. Die Szenen sind echt gespielt und gedreht. Figuren und Welt habe ich danach mit KI verwandelt.</p>
+    </div>
+  </div>
+  <div class="fenster" id="fenster" tabindex="0" role="region" aria-label="Szenen aus dem Kurzfilm, mit den Pfeiltasten verschiebbar">
+    <div class="spur" id="spur">
+      <figure style="--h:100;--y:0"><video muted loop playsinline preload="none" poster="medien/szene-1.jpg" src="medien/szene-1.mp4" aria-label="Er liest eine Nachricht auf dem Handy"></video><figcaption lang="en">Go to the fish market.</figcaption></figure>
+      <figure style="--h:72;--y:14"><video muted loop playsinline preload="none" poster="medien/szene-2.jpg" src="medien/szene-2.mp4" aria-label="Er sieht sich in der Gasse um"></video></figure>
+      <figure style="--h:84;--y:-6"><video muted loop playsinline preload="none" poster="medien/szene-3.jpg" src="medien/szene-3.mp4" aria-label="Der Fischhändler schlägt mit dem Hackebeil zu"></video></figure>
+      <figure style="--h:100;--y:0"><video muted loop playsinline preload="none" poster="medien/szene-4.jpg" src="medien/szene-4.mp4" aria-label="Der Mafioso redet mit den Händen"></video><figcaption lang="en">The stuff.</figcaption></figure>
+      <figure style="--h:100;--y:0" class="dran"><video muted loop playsinline preload="none" poster="medien/szene-5.jpg" src="medien/szene-5.mp4" aria-label="Der Fischhändler versteht nicht, was er will"></video><figcaption lang="en">Stuffe?</figcaption></figure>
+      <figure style="--h:80;--y:8"><video muted loop playsinline preload="none" poster="medien/szene-6.jpg" src="medien/szene-6.mp4" aria-label="Der Mafioso telefoniert mit seinem Boss"></video><figcaption lang="en">The other side of the city, you fool.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Das Showreel liegt in seiner echten Timeline -->
+<section class="schnitt" id="schnitt">
+  <div class="schnitttext">
+    <h2>Schnitt</h2>
+    <p>Kurzvideos für den Anime-Kanal Nammuki.tv, seit 2026, rund 29.000 Follower auf TikTok. Unten liegt mein Showreel, so wie es geschnitten ist. Zieh einfach durch.</p>
+    <p class="links"><a href="https://www.tiktok.com/@nammuki" target="_blank" rel="noopener">TikTok</a> <a href="https://www.instagram.com/nammuki.anime/" target="_blank" rel="noopener">Instagram</a></p>
+  </div>
+  <div class="monitor">
+    <video id="reel" playsinline preload="metadata" poster="medien/showreel.jpg" src="medien/showreel.mp4" controls aria-label="Showreel, 38 Sekunden, mit Ton"></video>
+    <button id="abspielen" type="button" hidden>Abspielen</button>
+  </div>
+  <div class="timeline" id="timeline" hidden>
+    <div class="clips" id="clips"></div>
+    <canvas id="ton" aria-hidden="true"></canvas>
+    <i class="kopf" id="kopf"></i>
+    <input id="stelle" type="range" min="0" max="38" step="0.04" value="0" aria-label="Stelle im Showreel">
+  </div>
+</section>
+
+<!-- 5. Das Licht geht an -->
+<section class="ich" id="ich">
+  <img src="medien/luis.jpg" width="628" height="640" alt="Luis Friedrich lacht in die Kamera" loading="lazy">
+  <div>
+    <h2>Und das bin wirklich ich.</h2>
+    <p>Ich bin 25, komme aus Hamburg und studiere an der HTK Akademie Film Creation und AI. Am meisten lerne ich aber am Set, deshalb will ich so oft wie möglich dabei sein.</p>
+    <p>Aus über fünf Jahren in der Gastronomie kenne ich lange Tage, volle Häuser und Leute, die jetzt einen Kaffee brauchen.</p>
+    <p>Ich komme für einzelne Drehtage oder ganze Produktionen, in Hamburg und Umgebung, auch nach Berlin. Ich spreche Deutsch und Englisch und arbeite mit Premiere Pro, After Effects, Photoshop, CapCut, Blender und Higgsfield.</p>
+  </div>
+</section>
+</main>
+
+<footer class="kontakt" id="kontakt">
+  <video muted loop playsinline preload="none" poster="medien/gasse.jpg" src="medien/gasse.mp4" aria-hidden="true" tabindex="-1"></video>
+  <div>
+    <h2>Noch jemanden fürs Set gesucht?</h2>
+    <p class="wege"><a href="tel:+4917621556517">0176 215 565 17</a> <a href="mailto:luisfriedrich01@gmail.com">luisfriedrich01@gmail.com</a></p>
+  </div>
+  <p class="klein"><a href="impressum.html">Impressum und Datenschutz</a></p>
+</footer>
+<script src="daten.js"></script>
+<script src="seite.js"></script>
+</body>
+</html>
