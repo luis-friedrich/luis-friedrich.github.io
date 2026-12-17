@@ -36,8 +36,10 @@ nav span{display:flex;gap:clamp(.8rem,2vw,2rem)}
 #halt{position:absolute;z-index:3;right:var(--rand);bottom:1.1rem;border:0;background:none;color:var(--licht);font:inherit;font-size:1rem;text-shadow:0 0 6px #000;opacity:.75;cursor:pointer;padding:.4rem 0}
 #halt:hover{opacity:1;text-decoration:underline}
 #halt[hidden]{display:none}
-h1{position:absolute;z-index:2;left:0;right:0;bottom:17svh;padding:0 var(--rand);display:flex;justify-content:space-between;font-size:clamp(4rem,15.6vw,19rem);line-height:.8;letter-spacing:-.035em;will-change:transform}
-.untertitel,figcaption{color:var(--gelb);text-align:center;text-shadow:0 0 3px #000,0 1px 8px #000;line-height:1.25}
+h1{position:absolute;z-index:2;left:0;right:0;bottom:calc(14.5svh + 3rem);padding:0 var(--rand);display:flex;justify-content:space-between;font-size:clamp(4rem,15.6vw,19rem);line-height:.8;letter-spacing:-.035em;will-change:transform}
+#vor{margin-left:-.08em}
+.job{position:absolute;z-index:2;left:var(--rand);right:var(--rand);bottom:calc(14.5svh - .4rem);font-size:clamp(1.15rem,1.9vw,1.9rem);line-height:1.2;text-shadow:0 0 10px #000a}
+.untertitel,figcaption{text-wrap:balance;color:var(--gelb);text-align:center;text-shadow:0 0 3px #000,0 1px 8px #000;line-height:1.25}
 .untertitel{position:absolute;z-index:2;inset:auto var(--rand) 5svh;font-size:clamp(1.3rem,2.1vw,2.1rem)}
 
 /* 2 Set */
@@ -121,7 +123,10 @@ figcaption{position:absolute;inset:auto 1rem 5%;font-size:clamp(1.3rem,2.4vw,2.5
   nav span{width:100%;justify-content:space-between}
   .ich{border-top:3.6rem solid var(--saal)}
   .bewegt .ich.dunkel{border-color:#100e0b}
-  h1{display:block;font-size:25.5vw;line-height:.86;bottom:19svh}
+  h1{display:block;font-size:25.5vw;line-height:.86;bottom:calc(17.5svh + 2.6rem)}
+  #nach{margin-left:-.08em}
+  .job{bottom:17.5svh;font-size:min(4.5vw,1.6rem);white-space:nowrap}
+  .untertitel{bottom:6.8svh}
   h1 span{display:block;width:max-content}
   .angaben{grid-template-columns:1fr 1fr}
   .fenster{--hoehe:50svh}
