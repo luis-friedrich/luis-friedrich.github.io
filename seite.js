@@ -10,7 +10,7 @@ document.querySelectorAll("video[loop]:not(#start)").forEach((v) => sicht.observ
 /* 1 Start: echtes Video, Untertitel folgen der Filmzeit */
 const start = $("start"), buehne = document.querySelector(".buehne"), untertitel = $("untertitel"), halt = $("halt");
 const vor = $("vor"), nach = $("nach"), menue = document.querySelector("nav"), ich = document.querySelector(".ich");
-const zeilen = [[0, "Hallo, ich bin Luis."], [2.1, "Am Set packe ich überall mit an."], [4.3, "Ich schneide Videos und drehe eigene Filme."], [6.8, "Das hier ist einer davon."]];
+const zeilen = [[0, "Hallo, ich bin Luis aus Hamburg."], [2.1, "Am Set packe ich überall mit an."], [4.3, "Ich schneide Videos und drehe eigene Filme."], [6.8, "Das hier ist einer davon."]];
 let angehalten = false;
 function startVideo() {
   start.src = matchMedia("(max-aspect-ratio: 17/20)").matches ? "medien/start-mobil.mp4" : "medien/start.mp4";
@@ -26,12 +26,17 @@ function startVideo() {
   }).observe(buehne);
 }
 
-/* 2 Lampe */
+/* 2 Set: Licht folgt der Maus, die Klappe schlägt einmal zu */
 const set = document.querySelector(".set"), lampen = [...document.querySelectorAll(".lampe")];
 let maus = null;
 set.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") maus = [e.clientX, e.clientY]; });
 set.addEventListener("pointerleave", () => { maus = null; });
 const licht = [innerWidth * 0.6, innerHeight * 0.4];
+new IntersectionObserver(([e]) => {
+  if (e.isIntersecting && !set.classList.contains("zu")) {
+    setTimeout(() => { set.classList.add("zu"); setTimeout(() => set.classList.add("klack"), 190); }, 450);
+  }
+}, { threshold: 0.45 }).observe(set);
 
 /* 3 Filmstreifen: endlos, zieht von selbst, lässt sich greifen */
 const film = document.querySelector(".film"), fenster = $("fenster"), spur = $("spur"), schein = $("schein").getContext("2d");

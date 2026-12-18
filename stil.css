@@ -38,18 +38,30 @@ nav span{display:flex;gap:clamp(.8rem,2vw,2rem)}
 #halt[hidden]{display:none}
 h1{position:absolute;z-index:2;left:0;right:0;bottom:calc(14.5svh + 3rem);padding:0 var(--rand);display:flex;justify-content:space-between;font-size:clamp(4rem,15.6vw,19rem);line-height:.8;letter-spacing:-.035em;will-change:transform}
 #vor{margin-left:-.08em}
+#vor{margin-left:-.08em}
 .job{position:absolute;z-index:2;left:var(--rand);right:var(--rand);bottom:calc(14.5svh - .4rem);font-size:clamp(1.15rem,1.9vw,1.9rem);line-height:1.2;text-shadow:0 0 10px #000a}
 .untertitel,figcaption{text-wrap:balance;color:var(--gelb);text-align:center;text-shadow:0 0 3px #000,0 1px 8px #000;line-height:1.25}
 .untertitel{position:absolute;z-index:2;inset:auto var(--rand) 5svh;font-size:clamp(1.3rem,2.1vw,2.1rem)}
 
-/* 2 Set */
+/* 2 Set: Licht folgt der Maus, die erste Zeile schlägt zu wie eine Filmklappe */
 .set{position:relative;padding:17svh var(--rand) 13svh;--mx:60vw;--my:40vh;overflow:hidden;background:radial-gradient(circle 46vmax at var(--mx) var(--my),#3d2a17 0,#1d150d 38%,transparent 72%),var(--nacht)}
-.set h2{font-size:clamp(1.6rem,2.4vw,2.4rem);color:var(--lampe);margin-bottom:1.4rem}
-.lampe{font-family:Federo,serif;font-size:clamp(2.6rem,min(8.1vw,12.5svh),9.5rem);line-height:1.02;letter-spacing:-.025em;text-wrap:balance;
-  color:#8a7f6d;background:radial-gradient(circle 34vmax at var(--lx,60vw) var(--ly,20vh),#fff7e6 0,#ffd9a0 34%,#8a7f6d 78%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-bottom:.12em}
+.set>*{position:relative}
 .dreh+.dreh{margin-top:20vh}
+.klappe{font-family:Federo,serif;font-size:clamp(2.4rem,min(6.4vw,10.5svh),8rem);line-height:1;letter-spacing:-.025em;color:var(--licht);margin-bottom:clamp(1rem,3svh,2rem)}
+.klappe em{font-style:normal;color:var(--gelb)}
+.klappe span{display:inline-block;padding-bottom:.22em;background:repeating-linear-gradient(-55deg,var(--licht) 0 .28em,transparent 0 .56em) left bottom/100% .13em no-repeat;transform-origin:0 100%}
+.bewegt .set:not(.zu) .klappe span{rotate:-9deg}
+.bewegt .set.zu .klappe span{transition:rotate .2s cubic-bezier(.7,0,1,.6),translate .2s cubic-bezier(.7,0,1,.6)}
+.blitz{position:absolute!important;inset:0;background:#fff3dc;opacity:0;pointer-events:none;z-index:3}
+.set.klack .blitz{animation:blitz .45s ease-out}
+.set.klack .lampe{animation:ruck .3s ease-out}
+@keyframes blitz{0%{opacity:.16}100%{opacity:0}}
+@keyframes ruck{30%{translate:0 .06em}}
+.lampe{font-family:Federo,serif;font-size:clamp(1.7rem,min(3.7vw,6.2svh),4.6rem);line-height:1.12;letter-spacing:-.015em;text-wrap:pretty;max-width:24em;
+  color:#8a7f6d;background:radial-gradient(circle 34vmax at var(--lx,60vw) var(--ly,20vh),#fff7e6 0,#ffd9a0 34%,#8a7f6d 78%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-bottom:.12em}
 .angaben{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:1.4rem 2.5rem;margin-top:clamp(2rem,min(6vw,7svh),5.5rem);align-items:start}
 .angaben h3{font-size:clamp(1.6rem,2.4vw,2.4rem)}
+.angaben h3 small{display:block;font-family:Jost,sans-serif;font-size:.9rem;color:var(--lampe);margin-bottom:.3rem}
 
 /* 3 Film */
 .film{position:relative;overflow:hidden;padding:13svh 0 9svh}
@@ -123,9 +135,10 @@ figcaption{position:absolute;inset:auto 1rem 5%;font-size:clamp(1.3rem,2.4vw,2.5
   nav span{width:100%;justify-content:space-between}
   .ich{border-top:3.6rem solid var(--saal)}
   .bewegt .ich.dunkel{border-color:#100e0b}
-  h1{display:block;font-size:25.5vw;line-height:.86;bottom:calc(17.5svh + 2.6rem)}
+  h1{display:block;font-size:25.5vw;line-height:.86;bottom:calc(17.5svh + 3.9rem)}
   #nach{margin-left:-.08em}
-  .job{bottom:17.5svh;font-size:min(4.5vw,1.6rem);white-space:nowrap}
+  .job{bottom:17.5svh;font-size:min(4.6vw,1.6rem);max-width:21em}
+  #nach{margin-left:-.08em}
   .untertitel{bottom:6.8svh}
   h1 span{display:block;width:max-content}
   .angaben{grid-template-columns:1fr 1fr}
@@ -140,3 +153,7 @@ figcaption{position:absolute;inset:auto 1rem 5%;font-size:clamp(1.3rem,2.4vw,2.5
   .ich{grid-template-columns:1fr;padding:0 0 14vh}
   .ich>div{padding:0 var(--rand)}
 }
+
+
+
+.dachzeile{font-size:clamp(1.3rem,2.1vw,2.1rem);color:var(--gelb);margin-bottom:.7rem;line-height:1.1}
