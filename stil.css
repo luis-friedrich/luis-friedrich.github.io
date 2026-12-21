@@ -39,7 +39,7 @@ nav span{display:flex;gap:clamp(.8rem,2vw,2rem)}
 h1{position:absolute;z-index:2;left:0;right:0;bottom:calc(14.5svh + 3rem);padding:0 var(--rand);display:flex;justify-content:space-between;font-size:clamp(4rem,15.6vw,19rem);line-height:.8;letter-spacing:-.035em;will-change:transform}
 #vor{margin-left:-.08em}
 /* Name als Metall-Schriftzug (name_metall.py). --k = Buchstabenhöhe, das Bild hat rundum 100/420 davon Rand für den Schatten */
-.metall{--k:min(9.7vw,24svh);margin-bottom:.9rem;font-size:1rem;letter-spacing:0;line-height:0}
+.metall{--k:clamp(2.6rem,min(4.4vw,12svh),6rem);justify-content:flex-start;gap:calc(var(--k)*.55);margin-bottom:.9rem;font-size:1rem;letter-spacing:0;line-height:0}
 .metall #vor,.metall #nach{margin:0}
 .metall img{display:block;height:calc(var(--k)*1.476);width:auto;max-width:none;margin:calc(var(--k)*-.238)}
 .kennung{position:absolute;z-index:2;left:var(--rand);top:1.3rem;padding:.2rem .55rem;border:1px solid #ffffff73;border-radius:3px;font-size:.8rem;letter-spacing:.08em;line-height:1.3;color:#fff;text-shadow:0 0 8px #000a}
@@ -141,7 +141,7 @@ figcaption{position:absolute;inset:auto 1rem 5%;font-size:clamp(1.3rem,2.4vw,2.5
   #nach{margin-left:-.08em}
   .untertitel{bottom:6.8svh}
   h1 span{display:block;width:max-content}
-  .metall{--k:13.6vw;font-size:1rem;line-height:0}
+  .metall{--k:min(8vw,3.4rem);font-size:1rem;line-height:0}
   .metall #nach{margin-top:calc(var(--k)*.24)}
   .fenster{--hoehe:50svh}
   .film figure{aspect-ratio:4/5}
