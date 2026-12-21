@@ -206,3 +206,14 @@ figcaption{position:absolute;inset:auto 1rem 5%;font-size:clamp(1.3rem,2.4vw,2.5
   .drehs li{grid-template-columns:1fr auto;gap:.1rem 1rem}
   .drehs b,.drehs span:nth-of-type(1){grid-column:1/-1}
 }
+
+/* Easter Egg: ein winziger Big Daddy winkt neben dem Impressum, unter der Maus werden seine Augen grün.
+   Gerendert mit big_daddy.py, je 32 Bilder nebeneinander */
+.klein{display:flex;align-items:flex-end;gap:.5rem}
+.daddy{position:relative;width:5rem;height:4rem;margin:-1.4rem 0 -.1rem;flex:none}
+.daddy::before{content:"";position:absolute;left:8%;right:8%;bottom:-.35rem;height:.9rem;border-radius:50%;background:radial-gradient(closest-side,#000 0,#000c 45%,transparent),radial-gradient(closest-side,#ff9a3a70,transparent);background-size:78% 55%,100% 100%;background-position:50% 45%,0 0;background-repeat:no-repeat}
+.daddy i{position:absolute;inset:0;background:url(medien/big-daddy.webp) 0 0/3200% 100% no-repeat}
+.daddy i+i{background-image:url(medien/big-daddy-gruen.webp);opacity:0;transition:opacity .25s}
+.daddy:hover i+i{opacity:1}
+.bewegt .daddy i{animation:winken 4.8s infinite}
+@keyframes winken{0%{background-position:0 0;animation-timing-function:steps(31)}45%,100%{background-position:100% 0}}
