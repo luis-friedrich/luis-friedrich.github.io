@@ -41,7 +41,7 @@
     <p class="kennung">KI-Film</p>
     <img class="standbild" src="medien/standbild.webp" alt="">
     <video id="start" autoplay muted loop playsinline aria-label="Szene aus dem Kurzfilm Communication Difficulties: Ein Mann im Anzug geht nachts durch eine nasse Neonstraße und raucht"></video>
-    <h1><span id="vor">Luis</span> <span id="nach">Friedrich</span></h1>
+    <h1 class="metall"><span id="vor"><img src="medien/name-luis.webp" alt="Luis" fetchpriority="high"></span> <span id="nach"><img src="medien/name-friedrich.webp" alt="Friedrich" fetchpriority="high"></span></h1>
     <p class="job">Runner, Produktionsassistenz und KI-Film. Hamburg.</p>
     <p class="untertitel" id="untertitel">Hallo, ich bin Luis aus Hamburg. Am Set packe ich überall mit an.</p>
     <button id="halt" type="button" hidden>Anhalten</button>
@@ -53,18 +53,22 @@
 <section class="set" id="set">
   <div class="blitz" aria-hidden="true"></div>
 
-  <!-- NEUER DREH: diesen article-Block kopieren und oben einfügen (neuester zuerst) -->
-  <article class="dreh">
-    <h2 class="klappe"><span><em>Am Set</em> halte ich dem Team den Rücken frei.</span></h2>
-    <p class="lampe">Beim Aufbau, beim Licht, an der Kamera, bei Besorgungen und mit Kaffee für die Kunden. Ich übernehme, was anfällt, damit sich alle anderen auf den Dreh konzentrieren können.</p>
-    <div class="angaben">
-      <h3><small>Zuletzt</small>Werbespot, Food</h3>
-      <p>Production Assistant<br>1 Aufbautag, 2 Drehtage</p>
-      <p>13. bis 15. Dezember 2026<br>Hamburg</p>
-      <p class="leise">Kunde und Produktion nenne ich, sobald der Spot läuft.</p>
-    </div>
-  </article>
-  <!-- ENDE DREH -->
+  <h2 class="klappe"><span><em>Am Set</em> könnt ihr mich für alles einteilen.</span></h2>
+  <p class="lampe">Produktion, Regie, Licht, Kamera, Ton, Ausstattung, Kostüm, Catering, Auf- und Abbau: Ich bin in keiner Abteilung festgelegt und arbeite dort mit, wo ihr mich braucht.</p>
+
+  <div class="drehs">
+    <h3>Meine Drehs</h3>
+    <!-- NEUER DREH: einen li-Block kopieren und oben einfügen (neuester zuerst).
+         Ab dem sechsten Dreh die älteren in <details><summary>Ältere Drehs</summary><ul>...</ul></details> unter die Liste setzen. -->
+    <ul>
+      <li>
+        <b>Hilcona Genusswerkstatt</b>
+        <span>Werbespot, production FRIENDS</span>
+        <span>Production Assistant</span>
+        <time datetime="2026-12">Dezember 2026</time>
+      </li>
+    </ul>
+  </div>
 </section>
 
 <!-- 3. Der Filmstreifen läuft von selbst und lässt sich ziehen -->
@@ -113,12 +117,13 @@
 
 <!-- 5. Das Licht geht an -->
 <section class="ich" id="ich">
-  <img src="medien/luis.jpg" width="628" height="640" alt="Luis Friedrich lacht in die Kamera" loading="lazy">
+  <figure class="rahmen"><img src="medien/luis.jpg" width="628" height="640" alt="Luis Friedrich lacht in die Kamera" loading="lazy"></figure>
   <div>
     <h2>Und das bin wirklich ich.</h2>
-    <p>Ich bin 25, komme aus Hamburg und studiere an der HTK Akademie Film Creation und AI. Mein Ziel ist Regie. Am meisten lerne ich dafür am Set, deshalb will ich so oft wie möglich dabei sein.</p>
+    <p>Ich bin 25, komme aus Hamburg und studiere an der HTK Akademie Film Creation und AI.</p>
+    <p>Mein Ziel ist die Regie. Darauf will ich mich über die nächsten Jahre spezialisieren und selbst Regie führen. Den Weg dahin gehe ich über das Set, weil ich dort von jeder Abteilung lerne.</p>
     <p>Aus über fünf Jahren in der Gastronomie kenne ich lange Tage, volle Häuser und Leute, die jetzt einen Kaffee brauchen.</p>
-    <p>Ob als Runner, als Assistenz oder in einer Abteilung: Ich helfe da, wo gerade jemand fehlt. Für einzelne Drehtage oder ganze Produktionen, in Hamburg und Umgebung, auch in Berlin.</p>
+    <p>Ihr könnt mich als Runner, als Assistenz oder direkt in einer Abteilung buchen, für einzelne Drehtage oder ganze Produktionen, in Hamburg und Umgebung, auch in Berlin.</p>
     <p>Ich spreche Deutsch und Englisch und arbeite mit Premiere Pro, After Effects, Photoshop, CapCut, Blender und Higgsfield.</p>
   </div>
 </section>

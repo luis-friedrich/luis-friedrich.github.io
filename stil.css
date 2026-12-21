@@ -38,7 +38,10 @@ nav span{display:flex;gap:clamp(.8rem,2vw,2rem)}
 #halt[hidden]{display:none}
 h1{position:absolute;z-index:2;left:0;right:0;bottom:calc(14.5svh + 3rem);padding:0 var(--rand);display:flex;justify-content:space-between;font-size:clamp(4rem,15.6vw,19rem);line-height:.8;letter-spacing:-.035em;will-change:transform}
 #vor{margin-left:-.08em}
-#vor{margin-left:-.08em}
+/* Name als Metall-Schriftzug (name_metall.py). --k = Buchstabenhöhe, das Bild hat rundum 100/420 davon Rand für den Schatten */
+.metall{--k:min(9.7vw,24svh);margin-bottom:.9rem;font-size:1rem;letter-spacing:0;line-height:0}
+.metall #vor,.metall #nach{margin:0}
+.metall img{display:block;height:calc(var(--k)*1.476);width:auto;max-width:none;margin:calc(var(--k)*-.238)}
 .kennung{position:absolute;z-index:2;left:var(--rand);top:1.3rem;padding:.2rem .55rem;border:1px solid #ffffff73;border-radius:3px;font-size:.8rem;letter-spacing:.08em;line-height:1.3;color:#fff;text-shadow:0 0 8px #000a}
 .job{position:absolute;z-index:2;left:var(--rand);right:var(--rand);bottom:calc(14.5svh - .4rem);font-size:clamp(1.15rem,1.9vw,1.9rem);line-height:1.2;text-shadow:0 0 10px #000a}
 .untertitel,figcaption{text-wrap:balance;color:var(--gelb);text-align:center;text-shadow:0 0 3px #000,0 1px 8px #000;line-height:1.25}
@@ -47,7 +50,6 @@ h1{position:absolute;z-index:2;left:0;right:0;bottom:calc(14.5svh + 3rem);paddin
 /* 2 Set: Licht folgt der Maus, die erste Zeile schlägt zu wie eine Filmklappe */
 .set{position:relative;padding:17svh var(--rand) 13svh;--mx:60vw;--my:40vh;overflow:hidden;background:radial-gradient(circle 46vmax at var(--mx) var(--my),#3d2a17 0,#1d150d 38%,transparent 72%),var(--nacht)}
 .set>*{position:relative}
-.dreh+.dreh{margin-top:20vh}
 .klappe{font-family:Federo,serif;font-size:clamp(2.4rem,min(6.4vw,10.5svh),8rem);line-height:1;letter-spacing:-.025em;color:var(--licht);margin-bottom:clamp(1rem,3svh,2rem)}
 .klappe em{font-style:normal;color:var(--gelb)}
 .klappe span{display:inline-block;padding-bottom:.22em;background:repeating-linear-gradient(-55deg,var(--licht) 0 .28em,transparent 0 .56em) left bottom/100% .13em no-repeat;transform-origin:0 100%}
@@ -60,9 +62,6 @@ h1{position:absolute;z-index:2;left:0;right:0;bottom:calc(14.5svh + 3rem);paddin
 @keyframes ruck{30%{translate:0 .06em}}
 .lampe{font-family:Federo,serif;font-size:clamp(1.7rem,min(3.7vw,6.2svh),4.6rem);line-height:1.12;letter-spacing:-.015em;text-wrap:pretty;max-width:24em;
   color:#8a7f6d;background:radial-gradient(circle 34vmax at var(--lx,60vw) var(--ly,20vh),#fff7e6 0,#ffd9a0 34%,#8a7f6d 78%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-bottom:.12em}
-.angaben{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:1.4rem 2.5rem;margin-top:clamp(2rem,min(6vw,7svh),5.5rem);align-items:start}
-.angaben h3{font-size:clamp(1.6rem,2.4vw,2.4rem)}
-.angaben h3 small{display:block;font-family:Jost,sans-serif;font-size:.9rem;color:var(--lampe);margin-bottom:.3rem}
 
 /* 3 Film */
 .film{position:relative;overflow:hidden;padding:13svh 0 9svh}
@@ -137,13 +136,13 @@ figcaption{position:absolute;inset:auto 1rem 5%;font-size:clamp(1.3rem,2.4vw,2.5
   .ich{border-top:3.6rem solid var(--saal)}
   .bewegt .ich.dunkel{border-color:#100e0b}
   h1{display:block;font-size:25.5vw;line-height:.86;bottom:calc(17.5svh + 3.9rem)}
-  #nach{margin-left:-.08em}
   .kennung{top:3.7rem}
   .job{bottom:17.5svh;font-size:min(4.6vw,1.6rem);max-width:21em}
   #nach{margin-left:-.08em}
   .untertitel{bottom:6.8svh}
   h1 span{display:block;width:max-content}
-  .angaben{grid-template-columns:1fr 1fr}
+  .metall{--k:13.6vw;font-size:1rem;line-height:0}
+  .metall #nach{margin-top:calc(var(--k)*.24)}
   .fenster{--hoehe:50svh}
   .film figure{aspect-ratio:4/5}
   .titel{grid-template-columns:1fr}
@@ -159,3 +158,51 @@ figcaption{position:absolute;inset:auto 1rem 5%;font-size:clamp(1.3rem,2.4vw,2.5
 
 
 .dachzeile{font-size:clamp(1.3rem,2.1vw,2.1rem);color:var(--gelb);margin-bottom:.7rem;line-height:1.1}
+
+/* Art-déco-Details: Fächer zwischen den Abschnitten, genietete Schilder, abgestufte Fotoecken */
+:root{--messing:#c9a56a;--niete:radial-gradient(circle closest-side at 50% 50%,#f6e3b8 0,#b48d50 45%,#3d2c14 88%,transparent)}
+.schnitt{position:relative}
+.film::before,.schnitt::before{content:"";position:absolute;z-index:1;left:var(--rand);right:var(--rand);top:clamp(1.6rem,3.4svh,2.6rem);height:46px;pointer-events:none;opacity:.85;filter:drop-shadow(0 0 3px #ff9d3c99) drop-shadow(0 0 14px #ff8a2a66);
+  background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 46%22 fill=%22none%22 stroke=%22%23ffce86%22%3E%3Cpath stroke-width=%221.6%22 d=%22M49.3 37.3L33.8 33.5M50.8 34.0L41.5 28.0M53.2 31.3L41.5 16.4M56.4 29.6L51.9 16.4M60.0 29.0L60.0 6.0M63.6 29.6L68.1 16.4M66.8 31.3L78.5 16.4M69.2 34.0L78.5 28.0M70.7 37.3L86.2 33.5%22/%3E%3Cpath stroke-width=%221.6%22 d=%22M53 40a7 7 0 0 1 14 0%22/%3E%3Cpath stroke-width=%221.2%22 d=%22M4 40H116M16 44H104%22/%3E%3C/svg%3E") center/120px 46px no-repeat,
+    linear-gradient(90deg,transparent,var(--messing)) 0 39.5px/calc(50% - 56px) 1px no-repeat,
+    linear-gradient(-90deg,transparent,var(--messing)) 100% 39.5px/calc(50% - 56px) 1px no-repeat}
+
+.kennung{border:0;border-radius:2px;padding:.28rem 1.3rem;font-size:.85rem;color:#1d150b;text-shadow:none;background:var(--niete) .35rem 50%/6px 6px no-repeat,var(--niete) calc(100% - .35rem) 50%/6px 6px no-repeat,linear-gradient(#f3e8d0,#cdbb97 55%,#a8946c);box-shadow:0 0 0 1px #3a2c17,0 3px 8px #000a}
+
+/* Drehs: eine Zeile pro Produktion, dazwischen feine Messinglinien */
+.drehs{margin-top:clamp(2.5rem,8svh,6rem)}
+.drehs h3{font-size:clamp(1.3rem,1.7vw,1.7rem);color:var(--lampe);letter-spacing:0;padding-bottom:.9rem}
+.drehs ul{list-style:none;padding:0}
+.drehs li{display:grid;grid-template-columns:1.5fr 1.5fr 1.1fr auto;gap:.2rem 2.5rem;align-items:baseline;padding:.85rem 0;border-top:1px solid #c9a56a4d}
+.drehs>ul{border-bottom:1px solid #c9a56a4d}
+.drehs b{font:400 clamp(1.35rem,1.75vw,1.8rem)/1.15 Federo,serif;letter-spacing:-.01em}
+.drehs span{color:#cfc7b6}
+.drehs time{color:var(--leise);min-width:8.5em;text-align:right}
+.drehs summary{cursor:pointer;color:var(--lampe);padding:.9rem 0;width:max-content}
+.drehs summary:hover{text-decoration:underline}
+
+/* Licht durch Wasser über dem Schnitt, wie durch die Fenster einer Stadt am Meeresgrund */
+.schnitt{isolation:isolate;overflow:hidden}
+.schnitt::after{content:"";position:absolute;z-index:-1;inset:-10% -20% 0;pointer-events:none;
+  background:radial-gradient(60% 75% at 62% 0,#1f7a6a59,transparent 72%),repeating-linear-gradient(101deg,transparent 0 5vw,#7fe0c60d 7vw,transparent 10vw 16vw);
+  -webkit-mask:linear-gradient(transparent 8%,#000 26%,transparent 85%);mask:linear-gradient(transparent 8%,#000 26%,transparent 85%)}
+.bewegt .schnitt::after{animation:wasser 16s ease-in-out infinite alternate}
+@keyframes wasser{from{transform:translateX(-4%)}to{transform:translateX(4%)}}
+.monitor{outline:1px solid #c9a56a99;outline-offset:7px}
+#abspielen{padding-bottom:1.3rem}
+#abspielen::before{content:"";position:absolute;left:50%;bottom:.85rem;width:9.2rem;height:2.75rem;translate:-50% 0;border:1px solid var(--messing);border-radius:.9rem;background:#0c0f0ecc;box-shadow:inset 0 0 0 3px #0c0f0e,inset 0 0 0 4px #c9a56a66;z-index:-1;transition:box-shadow .2s}
+#abspielen{isolation:isolate}
+#abspielen:hover::before{box-shadow:inset 0 0 0 3px #0c0f0e,inset 0 0 0 4px #c9a56a,0 0 16px #ffb45a88}
+
+.rahmen{--s:clamp(.7rem,1.3vw,1.15rem);position:relative;padding:calc(var(--s)*.8);
+  --stufen:polygon(0 calc(var(--s)*2),var(--s) calc(var(--s)*2),var(--s) var(--s),calc(var(--s)*2) var(--s),calc(var(--s)*2) 0,calc(100% - var(--s)*2) 0,calc(100% - var(--s)*2) var(--s),calc(100% - var(--s)) var(--s),calc(100% - var(--s)) calc(var(--s)*2),100% calc(var(--s)*2),100% calc(100% - var(--s)*2),calc(100% - var(--s)) calc(100% - var(--s)*2),calc(100% - var(--s)) calc(100% - var(--s)),calc(100% - var(--s)*2) calc(100% - var(--s)),calc(100% - var(--s)*2) 100%,calc(var(--s)*2) 100%,calc(var(--s)*2) calc(100% - var(--s)),var(--s) calc(100% - var(--s)),var(--s) calc(100% - var(--s)*2),0 calc(100% - var(--s)*2))}
+.rahmen::before,.rahmen::after{content:"";position:absolute;inset:0;clip-path:var(--stufen);background:linear-gradient(150deg,#d9b777,#8a6a35 45%,#c9a56a)}
+.rahmen,.rahmen::after{background:inherit}
+.rahmen::after{inset:2px}
+.rahmen img{position:relative;z-index:1;clip-path:var(--stufen)}
+@media (max-width:800px){
+  .film::before,.schnitt::before{top:1.4rem}
+  .rahmen{margin:0 var(--rand)}
+  .drehs li{grid-template-columns:1fr auto;gap:.1rem 1rem}
+  .drehs b,.drehs span:nth-of-type(1){grid-column:1/-1}
+}
