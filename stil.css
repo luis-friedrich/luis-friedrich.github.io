@@ -170,6 +170,9 @@ figcaption{position:absolute;inset:auto 1rem 5%;font-size:clamp(1.3rem,2.4vw,2.5
 .kennung{border:0;border-radius:2px;padding:.28rem 1.3rem;font-size:.85rem;color:#1d150b;text-shadow:none;background:var(--niete) .35rem 50%/6px 6px no-repeat,var(--niete) calc(100% - .35rem) 50%/6px 6px no-repeat,linear-gradient(#f3e8d0,#cdbb97 55%,#a8946c);box-shadow:0 0 0 1px #3a2c17,0 3px 8px #000a}
 
 /* Drehs: eine Zeile pro Produktion, dazwischen feine Messinglinien */
+.hilfe{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem clamp(2rem,4vw,4.5rem);margin:clamp(2rem,6svh,4rem) 0 0}
+.hilfe dt{font:400 clamp(1.35rem,1.75vw,1.8rem)/1.15 Federo,serif;letter-spacing:-.01em;color:var(--lampe);text-wrap:balance}
+.hilfe dd{margin:.6rem 0 0;color:#cfc7b6;max-width:26em;text-wrap:pretty}
 .drehs{margin-top:clamp(2.5rem,8svh,6rem)}
 .drehs h3{font-size:clamp(1.3rem,1.7vw,1.7rem);color:var(--lampe);letter-spacing:0;padding-bottom:.9rem}
 .drehs ul{list-style:none;padding:0}
@@ -203,6 +206,7 @@ figcaption{position:absolute;inset:auto 1rem 5%;font-size:clamp(1.3rem,2.4vw,2.5
 @media (max-width:800px){
   .film::before,.schnitt::before{top:1.4rem}
   .rahmen{margin:0 var(--rand)}
+  .hilfe{grid-template-columns:1fr;gap:1.5rem}
   .drehs li{grid-template-columns:1fr auto;gap:.1rem 1rem}
   .drehs b,.drehs span:nth-of-type(1){grid-column:1/-1}
 }
