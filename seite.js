@@ -2,8 +2,11 @@ const $ = (s) => document.getElementById(s);
 const bewegt = document.documentElement.classList.contains("bewegt");
 const klemme = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 /* Schleifen nur abspielen, solange sie zu sehen sind */
+let steht = false;
+const zuSehen = new Set();
 const sicht = new IntersectionObserver((es) => es.forEach(({ target: v, isIntersecting: da }) => {
-  if (da && bewegt) v.play().catch(() => {}); else v.pause();
+  if (da) zuSehen.add(v); else zuSehen.delete(v);
+  if (da && bewegt && !steht) v.play().catch(() => {}); else v.pause();
 }), { rootMargin: "0px 25% 0px 25%" });
 document.querySelectorAll("video[loop]:not(#start)").forEach((v) => sicht.observe(v));
 
@@ -49,8 +52,9 @@ function messen() {
 }
 function streifen(dt) {
   if (!zieht) {
-    const ziel = ruht ? 0 : innerWidth * 0.035;
+    const ziel = ruht || steht ? 0 : innerWidth * 0.035;
     schwung += (ziel - schwung) * (1 - Math.exp(-dt * 2.6));
+    if (!ziel && Math.abs(schwung) < 1) schwung = 0;
     ort += schwung * dt;
   }
   /* Das Licht der sichtbaren Szenen strahlt in den Raum */
@@ -99,6 +103,18 @@ function greifen() {
   fenster.addEventListener("blur", () => { ruht = false; });
 }
 
+/* Knopf am Filmstreifen: hält Streifen, alle Schleifen und den Big Daddy an */
+const ruhe = $("ruhe");
+ruhe.addEventListener("click", () => {
+  steht = !steht;
+  ruhe.textContent = steht ? "Weiter" : "Anhalten";
+  document.documentElement.classList.toggle("steht", steht);
+  zuSehen.forEach((v) => { if (steht) v.pause(); else v.play().catch(() => {}); });
+});
+
+/* Big Daddy erst laden, wenn das Seitenende näher kommt */
+new IntersectionObserver(([e], o) => { if (e.isIntersecting) { $("daddy").classList.add("da"); o.disconnect(); } }, { rootMargin: "1200px 0px" }).observe($("daddy"));
+
 let vorher = performance.now(), letzte = scrollY;
 function takt(jetzt) {
   requestAnimationFrame(takt);
@@ -136,7 +152,7 @@ function takt(jetzt) {
 }
 
 if (bewegt) {
-  startVideo(); greifen(); messen();
+  startVideo(); greifen(); messen(); ruhe.hidden = false;
   new ResizeObserver(messen).observe(spur);
   requestAnimationFrame(takt);
   /* 5 Licht an */
@@ -175,7 +191,9 @@ function stand() {
   if (document.activeElement !== stelle || !reel.paused) stelle.value = t;
 }
 const lauf = () => { stand(); if (!reel.paused) requestAnimationFrame(lauf); };
-stelle.addEventListener("input", () => { reel.pause(); reel.currentTime = +stelle.value; });
+/* Das Showreel lädt erst, wenn jemand es benutzt */
+const holen = () => { if (reel.preload === "none") { reel.preload = "auto"; if (!reel.readyState) reel.load(); } };
+stelle.addEventListener("input", () => { holen(); reel.pause(); reel.currentTime = +stelle.value; });
 reel.addEventListener("seeked", stand);
 reel.addEventListener("play", () => { knopf.textContent = "Anhalten"; knopf.classList.add("laeuft"); lauf(); });
 reel.addEventListener("pause", () => { knopf.textContent = "Abspielen"; knopf.classList.remove("laeuft"); });

@@ -43,6 +43,10 @@
     <video id="start" autoplay muted loop playsinline aria-label="Szene aus dem Kurzfilm Communication Difficulties: Ein Mann im Anzug geht nachts durch eine nasse Neonstraße und raucht"></video>
     <h1 class="metall"><span id="vor"><img src="medien/name-luis.webp" alt="Luis" fetchpriority="high"></span> <span id="nach"><img src="medien/name-friedrich.webp" alt="Friedrich" fetchpriority="high"></span></h1>
     <p class="job">Runner, Produktionsassistenz und KI-Film. Hamburg.</p>
+    <div class="buchen">
+      <p>Buchbar für einzelne Drehtage oder ganze Produktionen.</p>
+      <p><a href="tel:+4917621556517">Anrufen<span>: 0176 215 565 17</span></a> <a href="mailto:luisfriedrich01@gmail.com">Mail schreiben</a></p>
+    </div>
     <p class="untertitel" id="untertitel">Hallo, ich bin Luis aus Hamburg. Am Set packe ich überall mit an.</p>
     <button id="halt" type="button" hidden>Anhalten</button>
   </div>
@@ -103,6 +107,7 @@
       <figure style="--h:80;--y:8"><video muted loop playsinline preload="none" poster="medien/szene-6.jpg" src="medien/szene-6.mp4" aria-label="Der Mafioso telefoniert mit seinem Boss"></video><figcaption lang="en">The other side of the city, you fool.</figcaption></figure>
     </div>
   </div>
+  <button id="ruhe" type="button" hidden>Anhalten</button>
 </section>
 
 <!-- 4. Das Showreel liegt in seiner echten Timeline -->
@@ -113,7 +118,7 @@
     <p class="links"><a href="https://www.tiktok.com/@nammuki" target="_blank" rel="noopener">TikTok</a> <a href="https://www.instagram.com/nammuki.anime/" target="_blank" rel="noopener">Instagram</a></p>
   </div>
   <div class="monitor">
-    <video id="reel" playsinline preload="metadata" poster="medien/showreel.jpg" src="medien/showreel.mp4" controls aria-label="Showreel, 38 Sekunden, mit Ton"></video>
+    <video id="reel" playsinline preload="none" poster="medien/showreel.jpg" src="medien/showreel.mp4" controls aria-label="Showreel, 38 Sekunden, mit Ton"></video>
     <button id="abspielen" type="button" hidden>Abspielen</button>
   </div>
   <div class="timeline" id="timeline" hidden>
@@ -146,7 +151,7 @@
   </div>
   <p class="klein"><a href="impressum.html">Impressum und Datenschutz</a>
     <!-- Easter Egg -->
-    <span class="daddy" aria-hidden="true"><i></i><i></i></span></p>
+    <span class="daddy" id="daddy" aria-hidden="true"><i></i><i></i></span></p>
 </footer>
 <script src="daten.js"></script>
 <script src="seite.js"></script>
