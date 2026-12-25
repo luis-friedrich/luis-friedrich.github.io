@@ -245,3 +245,14 @@ h1.metall{bottom:calc(14.5svh + 3rem + var(--plus))}
 #ruhe:hover{opacity:1;text-decoration:underline}
 #ruhe[hidden]{display:none}
 .steht .daddy i{animation:none}
+
+/* Drehs in Gruppen */
+.gruppe{display:grid;grid-template-columns:10rem 1fr;gap:0 2rem;border-top:1px solid #c9a56a4d}
+.gruppe:last-of-type{border-bottom:1px solid #c9a56a4d}
+.gruppe h4{font:inherit;color:var(--leise);padding:.95rem 0}
+.gruppe li:first-child{border-top:0}
+@media (max-width:800px){
+  .gruppe{grid-template-columns:1fr}
+  .gruppe h4{padding:.85rem 0 0}
+  .gruppe li{padding-top:.2rem}
+}
