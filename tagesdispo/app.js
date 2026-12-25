@@ -289,7 +289,7 @@
   });
   $("k-teilen").addEventListener("click", () => navigator.share({ text: einkauf().filter(x => (S.shop[x.name] || 0) < x.g).map(x => `${x.name}, ${mengeText(x)}`).join("\n") }).catch(() => {}));
 
-  function geh(t) { document.activeElement === $("notiz") && $("notiz").blur(); tonStop(); tag = t; $("t-status").textContent = ""; zeige(); entwurf(); zeigeTon(); }
+  function geh(t) { document.activeElement === $("notiz") && $("notiz").blur(); tonStop(); tag = t; $("aufnahmen").replaceChildren(); $("t-status").textContent = ""; zeige(); entwurf(); zeigeTon(); }
 
   // --- Entwurf: was die App aus dem Satz liest
   let wahl = {}, mahl = null, geplant = null, posten = [], extra = [];
