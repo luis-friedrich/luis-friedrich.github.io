@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tagesdispo</title>
+<meta name="description" content="Tagesplan, Routinen und Essen in einer App.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#04171b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tagesdispo">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header>
+  <div class="leiste">
+    <button id="zurueck" class="rund" aria-label="Vorige Woche">‹</button>
+    <button id="heute">Heute</button>
+    <button id="vor" class="rund" aria-label="Nächste Woche">›</button>
+    <span id="woche"></span>
+    <button id="mehr">Einstellungen</button>
+  </div>
+  <h1 id="datum"></h1>
+  <nav id="reiter" aria-label="Tage dieser Woche"></nav>
+</header>
+
+<main id="blatt">
+  <p id="hinweis" class="hinweis" hidden></p>
+  <div class="spalten">
+    <section class="feld ablauf" aria-labelledby="t-plan">
+      <div class="kopf"><h2 id="t-plan">Ablauf</h2><span id="stand"></span><button id="neu" class="voll">Eintragen</button></div>
+      <div id="plan"></div>
+    </section>
+
+    <section class="armatur" aria-label="Kalorien, Wasser und Tagebuch">
+      <div class="uhr">
+        <div id="bilanz" role="img">
+          <svg viewBox="0 0 200 200" aria-hidden="true">
+            <defs>
+              <linearGradient id="messing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3d899"/><stop offset=".3" stop-color="#a87432"/><stop offset=".55" stop-color="#e2b766"/><stop offset=".8" stop-color="#6d4519"/><stop offset="1" stop-color="#c2924a"/></linearGradient>
+              <linearGradient id="messing2" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e2b766"/><stop offset=".6" stop-color="#5c3a15"/><stop offset="1" stop-color="#3a240d"/></linearGradient>
+              <radialGradient id="email" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#f6ecd0"/><stop offset=".7" stop-color="#e6d5ab"/><stop offset="1" stop-color="#a98f5d"/></radialGradient>
+            </defs>
+            <circle cx="100" cy="100" r="99" fill="url(#messing)"/><circle cx="100" cy="100" r="88" fill="url(#messing2)"/><circle cx="100" cy="100" r="83" fill="url(#email)"/>
+            <g fill="#4a2f12"><circle cx="100" cy="6.500" r="2.200"/><circle cx="100" cy="193.500" r="2.200"/><circle cx="6.500" cy="100" r="2.200"/><circle cx="193.500" cy="100" r="2.200"/></g>
+            <g id="skala"></g>
+            <text x="100" y="76" class="mal">× 100 kcal</text>
+            <g id="nadel"><path d="M98.200 118L99.300 36L100.700 36L101.800 118Z" fill="#8e1b12"/><circle cx="100" cy="100" r="7.500" fill="url(#messing)" stroke="#4a2f12" stroke-width=".8"/></g>
+          </svg>
+          <div id="zaehler" aria-hidden="true"></div>
+        </div>
+        <p id="b-einheit"></p>
+        <p id="b-text" class="klein"></p>
+      </div>
+      <div class="neben">
+        <div class="wasser" role="group" aria-labelledby="t-wasser">
+          <div class="kopf"><h2 id="t-wasser">Wasser</h2><span id="w-text" role="status"></span></div>
+          <div class="roehre" aria-hidden="true"><div><i id="w-pegel"></i><b id="w-striche"></b></div></div>
+          <div class="schnell"><button type="button" id="w-glas">+ Glas</button><button type="button" id="w-flasche">+ Halbliter</button><button type="button" id="w-minus" class="leicht" aria-label="Ein Glas zurücknehmen">− Glas</button></div>
+        </div>
+        <div class="tagebuch" role="group" aria-labelledby="t-buch">
+          <div class="kopf"><h2 id="t-buch">Tagebuch</h2></div>
+          <div class="geraet">
+            <svg id="band" viewBox="0 0 120 58" aria-hidden="true">
+              <path d="M29 53Q60 60 91 53" fill="none" stroke="#7a4a22" stroke-width="1.500"/>
+              <g class="spule"><circle cx="29" cy="28" r="26" fill="#1a1310" stroke="url(#messing)" stroke-width="3"/><circle cx="29" cy="28" r="17" fill="#54301a"/><path d="M29 28V5M29 28L48.900 39.500M29 28L9.100 39.500" stroke="#d9ab5a" stroke-width="4"/><circle cx="29" cy="28" r="5.500" fill="url(#messing)"/></g>
+              <g class="spule"><circle cx="91" cy="28" r="26" fill="#1a1310" stroke="url(#messing)" stroke-width="3"/><circle cx="91" cy="28" r="11" fill="#54301a"/><path d="M91 28V5M91 28L110.900 39.500M91 28L71.100 39.500" stroke="#d9ab5a" stroke-width="4"/><circle cx="91" cy="28" r="5.500" fill="url(#messing)"/></g>
+            </svg>
+            <button type="button" id="t-rec">Aufnehmen</button>
+          </div>
+          <p id="t-status" class="klein" role="status"></p>
+          <div id="aufnahmen"></div>
+          <textarea id="notiz" rows="2" aria-label="Notiz zum Tag" placeholder="Oder schreib etwas zum Tag"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <section class="feld speise" aria-labelledby="t-essen">
+      <div class="kopf"><h2 id="t-essen">Essen</h2><button id="einkauf">Einkaufsliste</button></div>
+      <form id="essen-form">
+        <label for="satz" id="satz-frage"></label>
+        <textarea id="satz" rows="2" placeholder="2 Brötchen mit Käse, Banane, 200 g Nudeln" autocomplete="off"></textarea>
+        <div id="haeufig"></div>
+        <div id="entwurf" aria-live="polite"></div>
+      </form>
+      <div id="mahlzeiten"></div>
+    </section>
+  </div>
+</main>
+
+<dialog id="d-einkauf" aria-labelledby="dk-titel">
+  <form method="dialog">
+    <h2 id="dk-titel">Einkaufsliste</h2>
+    <p class="klein">Alles, was du von heute an für sieben Tage geplant und noch nicht gegessen hast. Mengen wie auf dem Teller, also Nudeln und Reis gekocht.</p>
+    <div id="k-liste"></div>
+    <div class="knoepfe"><button type="button" id="k-teilen">Teilen</button><button class="voll">Fertig</button></div>
+  </form>
+</dialog>
+
+<dialog id="d-plan" aria-labelledby="dp-titel">
+  <form method="dialog">
+    <h2 id="dp-titel"></h2>
+    <label>Was steht an?<input id="p-text" required maxlength="120" autocomplete="off"></label>
+    <label>Uhrzeit (kann leer bleiben)<input id="p-zeit" type="time"></label>
+    <fieldset><legend>Als Routine wiederholen</legend><div id="p-tage" class="tage"></div>
+      <div class="schnell"><button type="button" data-tage="0123456">Täglich</button><button type="button" data-tage="01234">Mo bis Fr</button><button type="button" data-tage="">Nur einmal</button></div>
+    </fieldset>
+    <p id="p-info" class="klein"></p>
+    <div class="knoepfe"><button type="button" id="p-weg" class="weg">Löschen</button><button type="button" data-zu>Abbrechen</button><button class="voll">Speichern</button></div>
+  </form>
+</dialog>
+
+<dialog id="d-suche" aria-labelledby="ds-titel">
+  <form method="dialog" id="suche-form">
+    <h2 id="ds-titel">Lebensmittel wählen</h2>
+    <label>Suchen<input id="s-text" type="search" autocomplete="off" enterkeyhint="search"></label>
+    <div id="s-liste"></div>
+    <button type="button" id="s-online" class="breit">Online bei Open Food Facts suchen</button>
+    <p id="s-status" class="klein" role="status">Für Markenprodukte. Dabei geht nur dein Suchwort an die freie Datenbank Open Food Facts.</p>
+    <details><summary>Selbst eintragen</summary>
+      <label>Name<input id="e-name" maxlength="80" autocomplete="off"></label>
+      <div class="zwei"><label>kcal pro 100 g<input id="e-kcal" inputmode="decimal" autocomplete="off"></label>
+      <label>Portion in g<input id="e-portion" inputmode="decimal" autocomplete="off" placeholder="100"></label></div>
+      <p id="e-fehler" class="klein" role="alert"></p>
+      <button type="button" id="e-ok" class="voll">Lebensmittel speichern</button>
+    </details>
+    <div class="knoepfe"><button type="button" data-zu>Abbrechen</button></div>
+  </form>
+</dialog>
+
+<dialog id="d-essen" aria-labelledby="de-titel">
+  <form method="dialog">
+    <h2 id="de-titel"></h2>
+    <label>Menge in g oder ml<input id="m-g" inputmode="decimal" required autocomplete="off"></label>
+    <label>Mahlzeit<select id="m-mahl"></select></label>
+    <p id="m-kcal" class="klein"></p>
+    <div class="knoepfe"><button type="button" id="m-weg" class="weg">Löschen</button><button type="button" data-zu>Abbrechen</button><button class="voll">Speichern</button></div>
+  </form>
+</dialog>
+
+<dialog id="d-mehr" aria-labelledby="dm-titel">
+  <form method="dialog">
+    <h2 id="dm-titel">Einstellungen</h2>
+    <label>Tagesziel in kcal (kann leer bleiben)<input id="z-ziel" inputmode="numeric" autocomplete="off"></label>
+    <label>Wasserziel in Litern<input id="z-wasser" inputmode="decimal" autocomplete="off"></label>
+    <h3>Deine Daten</h3>
+    <p class="klein">Alles liegt nur auf diesem Gerät. Wenn du die App löschst, sind die Einträge weg. Sichere sie ab und zu als Datei. Tonaufnahmen sind in der Sicherung nicht enthalten.</p>
+    <div class="schnell"><button type="button" id="z-sichern">Sicherung speichern</button><button type="button" id="z-laden">Sicherung laden</button></div>
+    <input type="file" id="z-datei" accept=".json,application/json" hidden>
+    <p id="z-status" class="klein" role="status"></p>
+    <h3>Zu den Kalorien</h3>
+    <p class="klein">Die Werte sind Durchschnittswerte und je nach Rezept und Marke ungenau. Onlineergebnisse stammen von <a href="https://de.openfoodfacts.org" target="_blank" rel="noopener">Open Food Facts</a> (ODbL).</p>
+    <p class="klein"><a href="../impressum.html" target="_blank">Impressum</a></p>
+    <div class="knoepfe"><button type="button" data-zu>Abbrechen</button><button class="voll">Speichern</button></div>
+  </form>
+</dialog>
+
+<script src="lebensmittel.js"></script>
+<script src="rechner.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
