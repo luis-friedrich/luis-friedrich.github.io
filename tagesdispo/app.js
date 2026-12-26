@@ -386,7 +386,7 @@
       x.globalCompositeOperation = "source-over"; x.globalAlpha = 1; eins(b, i); if (r > .02 && i < N - 1) { x.globalAlpha = r; eins(b, i + 1); }
       // Beim Sprechen flackert die Lampe wie eine Signallampe
       if (blinken > t && !still.matches) { const m = Math.sin(t / 61) + Math.sin(t / 97) > .1; x.globalAlpha = m ? .55 : .3; x.globalCompositeOperation = m ? "lighter" : "multiply"; eins(b, i); }
-      if (k === 1 && t - start > dauer + 1400 + 2600 * Math.abs(Math.sin(start)) && blinken < t) dreh(Math.random() < .35 ? .5 : ort < .5 ? .7 + Math.random() * .3 : Math.random() * .3, 2.6 + Math.random() * 2);
+      if (k === 1 && t - start > dauer + 1400 + 2600 * Math.abs(Math.sin(start)) && blinken < t) dreh(Math.random() < .35 && Math.abs(ort - .5) > .1 ? .5 : ort < .5 ? .7 + Math.random() * .3 : Math.random() * .3, 2.6 + Math.random() * 2);
     }
     const lauf = t => { if (still.matches || !sichtbar || document.hidden) { an = false; return; } if (t - zuletzt > 40) { zuletzt = t; male(t); } requestAnimationFrame(lauf); };
     const los = () => { if (!an && !still.matches && sichtbar && !document.hidden) { an = true; requestAnimationFrame(lauf); } else if (still.matches) male(performance.now()); };
