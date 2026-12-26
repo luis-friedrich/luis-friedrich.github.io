@@ -261,7 +261,7 @@
       tick(); takt = setInterval(tick, 500);
     } catch (f) {
       strom?.getTracks().forEach(x => x.stop()); recorder = null;
-      $("t-status").textContent = f.name === "NotAllowedError" ? "Das Mikrofon ist gesperrt. Erlaube es in den iPad-Einstellungen für Safari." : "Auf diesem Gerät ist keine Aufnahme möglich.";
+      $("t-status").textContent = f.name === "NotAllowedError" ? "Das Mikrofon ist gesperrt. Erlaube es in den Einstellungen deines Geräts unter Apps, Safari, Mikrofon." : "Auf diesem Gerät ist keine Aufnahme möglich.";
     } finally { $("t-rec").disabled = false; }
   }
   $("t-rec").addEventListener("click", aufnehmen);
@@ -552,6 +552,17 @@
   }
   document.addEventListener("visibilitychange", wach);
   setInterval(wach, 30000);
+
+  // Auf dem Handy ist immer nur ein Bereich zu sehen, die Leiste unten schaltet um
+  function seite(s) {
+    document.body.dataset.seite = s;
+    for (const b of $("unten").children) { if (b.dataset.seite === s) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); }
+    try { localStorage.setItem(KEY + "-seite", s); } catch {}
+  }
+  $("unten").addEventListener("click", e => { const s = e.target.closest("button")?.dataset.seite; if (s) { seite(s); scrollTo(0, 0); } });
+  let start = null;
+  try { start = localStorage.getItem(KEY + "-seite"); } catch {}
+  seite(["ablauf", "essen", "buch"].includes(start) ? start : "essen");
 
   zeige(); entwurf(); zeigeTon();
   navigator.storage?.persist?.().catch(() => {});

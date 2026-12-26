@@ -49,7 +49,7 @@
     } catch (f) {
       if (mein !== lauf) return;
       $("c-kamera").hidden = true;
-      status(f.name === "NotAllowedError" ? "Die Kamera ist gesperrt. Erlaube sie in den iPad-Einstellungen unter Apps, Safari, Kamera. Oder tipp die Nummer ein." : "Keine Kamera gefunden. Tipp die Nummer ein.");
+      status(f.name === "NotAllowedError" ? "Die Kamera ist gesperrt. Erlaube sie in den Einstellungen deines Geräts unter Apps, Safari, Kamera. Oder tipp die Nummer ein." : "Keine Kamera gefunden. Tipp die Nummer ein.");
       return;
     }
     if (mein !== lauf) { s.getTracks().forEach(t => t.stop()); return; }

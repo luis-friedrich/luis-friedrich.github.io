@@ -16,6 +16,13 @@
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+            <defs>
+              <linearGradient id="messing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3d899"/><stop offset=".3" stop-color="#a87432"/><stop offset=".55" stop-color="#e2b766"/><stop offset=".8" stop-color="#6d4519"/><stop offset="1" stop-color="#c2924a"/></linearGradient>
+              <linearGradient id="messing2" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e2b766"/><stop offset=".6" stop-color="#5c3a15"/><stop offset="1" stop-color="#3a240d"/></linearGradient>
+              <radialGradient id="email" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#f6ecd0"/><stop offset=".7" stop-color="#e6d5ab"/><stop offset="1" stop-color="#a98f5d"/></radialGradient>
+            </defs>
+</svg>
 <header>
   <div class="leiste">
     <button id="zurueck" class="rund" aria-label="Vorige Woche">‹</button>
@@ -40,11 +47,6 @@
       <div class="uhr">
         <div id="bilanz" role="img">
           <svg viewBox="0 0 200 200" aria-hidden="true">
-            <defs>
-              <linearGradient id="messing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3d899"/><stop offset=".3" stop-color="#a87432"/><stop offset=".55" stop-color="#e2b766"/><stop offset=".8" stop-color="#6d4519"/><stop offset="1" stop-color="#c2924a"/></linearGradient>
-              <linearGradient id="messing2" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e2b766"/><stop offset=".6" stop-color="#5c3a15"/><stop offset="1" stop-color="#3a240d"/></linearGradient>
-              <radialGradient id="email" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#f6ecd0"/><stop offset=".7" stop-color="#e6d5ab"/><stop offset="1" stop-color="#a98f5d"/></radialGradient>
-            </defs>
             <circle cx="100" cy="100" r="99" fill="url(#messing)"/><circle cx="100" cy="100" r="88" fill="url(#messing2)"/><circle cx="100" cy="100" r="83" fill="url(#email)"/>
             <g fill="#4a2f12"><circle cx="100" cy="6.500" r="2.200"/><circle cx="100" cy="193.500" r="2.200"/><circle cx="6.500" cy="100" r="2.200"/><circle cx="193.500" cy="100" r="2.200"/></g>
             <g id="skala"></g>
@@ -91,6 +93,12 @@
     </section>
   </div>
 </main>
+
+<nav id="unten" aria-label="Bereiche">
+  <button type="button" data-seite="ablauf">Ablauf</button>
+  <button type="button" data-seite="essen">Essen</button>
+  <button type="button" data-seite="buch">Tagebuch</button>
+</nav>
 
 <dialog id="d-einkauf" aria-labelledby="dk-titel">
   <form method="dialog">
