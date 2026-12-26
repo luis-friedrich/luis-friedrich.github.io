@@ -28,7 +28,7 @@
   einheit("Viertel", 0, "viertel");
   const FUELL = new Set("ich habe hab gegessen getrunken heute morgen mittag abend dann noch danach dazu etwas bisschen wenig mit und von vom der die das den dem zum zur allem so ca circa etwa ungefähr rund kleine kleiner kleines kleinen große großer großes großen".split(" "));
 
-  const stamm = w => { const s = w.replace(/(en|er|e|n|s)$/, ""); return s.length > 2 ? s : w; };
+  const stamm = w => { if (w === "eier" || w === "eiern") return "ei"; const s = w.replace(/(en|er|e|n|s)$/, ""); return s.length > 2 ? s : w; };
   const worte = t => t.toLowerCase().normalize("NFC")
     .replace(/ä|ae/g, "a").replace(/ö|oe/g, "o").replace(/ü|ue/g, "u").replace(/ß/g, "ss")
     .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
@@ -39,6 +39,14 @@
     if (!merker.has(f)) merker.set(f, [f.n, ...(f.a || [])].map(worte));
     return merker.get(f);
   };
+
+  function fast(a, b) {
+    const max = a.length > 6 ? 2 : 1;
+    if (a[0] !== b[0] || Math.abs(a.length - b.length) > max) return false;
+    let z = Array.from({ length: b.length + 1 }, (_, i) => i);
+    for (let i = 1; i <= a.length; i++) { const n = [i]; for (let k = 1; k <= b.length; k++) n[k] = Math.min(z[k] + 1, n[k - 1] + 1, z[k - 1] + (a[i - 1] !== b[k - 1])); z = n; }
+    return z[b.length] <= max;
+  }
 
   // Treffer sortiert, beste zuerst. sicher = Name passt genau.
   function suche(text, liste) {
@@ -53,14 +61,19 @@
         if (w.join(" ") === qs) p = 100;
         else if (gleich === w.length) p = 60 + 5 * w.length + (q[q.length - 1] === w[w.length - 1] ? 5 : 0);
         else if (gleich === q.length) p = 55 - w.length;
-        else if (q.every(x => w.some(y => y.startsWith(x)))) p = 40 - w.length - i;
+        else if (q.every(x => w.some(y => y.startsWith(x)))) p = (qs.length < 3 ? 20 : 40) - w.length - i;
         // Zusammensetzung: "Dinkelnudeln" endet auf "Nudeln"
         else if (w.length === 1 && w[0].length > 3 && q[q.length - 1].endsWith(w[0])) p = 25 + w[0].length;
+        // "Eier" soll auch Rührei und Spiegelei zeigen
+        else if (!i && q.length === 1 && w.some(x => x.length > q[0].length + 2 && x.endsWith(q[0])) && (q[0].length > 2 || f.n.toLowerCase().endsWith(q[0]))) p = 33;
         if (p) best = Math.max(best, p + haupt);
       });
+      // Tippfehler: ein falscher Buchstabe, bei langen Wörtern zwei
+      if (!best && q.length === 1 && q[0].length > 2 && formen(f).some(w => w.some(x => fast(q[0], x)))) best = 12;
       if (best) aus.push({ f, p: best });
     }
-    return aus.sort((a, b) => b.p - a.p);
+    aus.sort((a, b) => b.p - a.p);
+    return aus.length && aus[0].p > 12 ? aus.filter(x => x.p > 12) : aus;
   }
 
   function zahl(w) {
@@ -112,5 +125,79 @@
     }).filter(Boolean);
   }
 
-  globalThis.Rechner = { suche, lies, gramm };
+  // --- Gesprochener Text: findet in einer Erzählung, was wirklich gegessen wurde.
+  // Gibt [{ f, g, mahl, tage }] zurück. mahl ist null ohne Hinweis, tage ist 0 für heute und -1 für gestern.
+  const ISST = /\b(gegessen|getrunken|gefrühstückt|verputzt|verdrückt|gefuttert|gesnackt|gegönnt|genascht|reingehauen|reingezogen|aufgegessen|bestellt|gab|gabs|gibts|gibt|hatte|hatten|aß|aßen|trank|esse|trinke|frühstück|mittagessen|abendessen|abendbrot|snack|nachtisch|gemacht|gekocht|geholt|weggemacht|dazu|danach)\b/i;
+  const WEITER = /^(und|dann|danach|dazu|außerdem|später|zum|zur|mittags|abends|nachmittags|morgens|vormittags|zwischendurch|noch|plus|als|ansonsten|sonst)\b/i;
+  const NICHT = /\b(nicht|nichts|kein|keine|keinen|keiner|nie|ohne)\b/i;
+  const DOCH = /\b(nicht|nichts)\s+(so\s+)?(viel|mehr|nur|anderes|besonderes|weiter)|\b(mehr|sonst|weiter|ansonsten|außer)\b.*\b(nicht|nichts)\b|\bnicht\s+schlecht/i;
+  const WUNSCH = /\b(will|wollte|wollten|möchte|möchten|würde|hätte|könnte|sollte|soll|muss|werde|wird|plane|vielleicht|statt|anstatt|brauche|einkaufen|kaufen|lust auf|nächste|übermorgen)\b/i;
+  const mahlzeit = t => /frühstück|\bmorgens\b|heute früh|heute morgen/i.test(t) ? 0 : /nachmittag|zwischendurch|snack|\bzum kaffee\b|vormittag|nachtisch/i.test(t) ? 3 : /mittag/i.test(t) ? 1 : /abend|\bnachts\b/i.test(t) ? 2 : null;
+  // Wörter, die wie ein Lebensmittel aussehen, aber keins sind
+  const KEINS = new Set(["küche", "küchen", "reise", "reisen", "ente gut", "salz", "saft und kraft", "wasser marsch"]);
+  function fund(w, liste, klein) {
+    const t = w.join(" ").replace(/[.:!?"„“]/g, "");
+    if (KEINS.has(t.toLowerCase()) || (!klein && !w.some(x => /^[A-ZÄÖÜ]/.test(x)))) return null;
+    if (EINHEIT[w[0].toLowerCase()] || zahl(w[0].toLowerCase()) !== null || FUELL.has(w[0].toLowerCase()) || FUELL.has(w[w.length - 1].toLowerCase())) return null;
+    const q = worte(t).join(" "), l = suche(t, liste)[0];
+    if (!l) return null;
+    // Nur wenn der ganze Name passt, oder ein zusammengesetztes Wort auf ein Lebensmittel endet (Dinkelnudeln)
+    const genau = formen(l.f).some(x => x.join(" ") === q), endet = w.length === 1 && t.length >= 7 && formen(l.f).some(x => x.length === 1 && x[0].length > 3 && q.endsWith(x[0]));
+    if (!genau && !endet) return null;
+    // Mehrzahl ohne Zahl: "mit Kartoffeln" sind mehr als eine
+    const viele = l.f.u[0][0] === "Stück" && t !== l.f.n && worte(t).join() === worte(l.f.n).join() && /(n|e|er|s)$/.test(t);
+    return { f: l.f, viele };
+  }
+  function erzaehlt(text, liste) {
+    const aus = [], klein = text === text.toLowerCase();
+    let offen = 0, mahl = null;
+    const saetze = text.replace(/(\d),(\d)/g, "$1.$2").replace(/\b(um|gegen|ab|bis)\s+(kurz (vor|nach)\s+)?(halb |viertel (vor |nach )?)?[\wäöü]+([:.]\d+)?(\s*uhr(\s+\w+)?)?(?=\s)/gi, m => /uhr|halb|viertel|\d/i.test(m) ? "" : m).replace(/\b\d{1,2}([:.]\d\d)?\s*Uhr\b/gi, "")
+      .split(/[!?;\n]+|\.(?=\s|$)/);
+    for (const roh of saetze) {
+      const satz = roh.trim(); if (!satz) continue;
+      const m = mahlzeit(satz); if (m !== null) mahl = m;
+      const gestern = /\bgestern\b/i.test(satz) ? -1 : /\bvorgestern\b/i.test(satz) ? null : 0;
+      const spaeter = /(^|[^e]\s|^\s*)\bmorgen\b(?!\s+(gegessen|hab))/.test(satz) && !/heute morgen/i.test(satz);
+      const isst = ISST.test(satz) || (offen > 0 && WEITER.test(satz)) || m !== null;
+      const kontext = isst && !spaeter && gestern !== null;
+      const imSatz = [];
+      // Teilsätze einzeln prüfen: "Pizza wollte ich auch, hab ich aber nicht gegessen"
+      let tm = mahl;
+      for (const teil of satz.split(/,|\s+(?:aber|sondern|dafür|doch|jedoch|obwohl|weil)\s+/i)) {
+        const eigen = mahlzeit(teil); if (eigen !== null) tm = eigen;
+        const nein = NICHT.test(teil) && !DOCH.test(teil), w = teil.trim().split(/\s+/).filter(Boolean), hier = [];
+        let von = 0;
+        for (let i = 0; i < w.length; i++) for (let n = Math.min(5, w.length - i); n > 0; n--) {
+          const x = fund(w.slice(i, i + n), liste, klein); if (!x) continue;
+          // Menge steht direkt davor. Bis zu zwei Eigenschaftswörter dürfen dazwischen sein
+          const vor = []; let fremd = 0;
+          for (let k = i - 1; k >= von; k--) {
+            const y = w[k].toLowerCase().replace(/[.:]$/, "");
+            if (zahl(y) !== null || EINHEIT[y]) vor.unshift(y);
+            else if (y === "von" || y === "voll" || y === "mit" && EINHEIT[(w[k - 1] || "").toLowerCase()]) continue;
+            else if (/(e|en|er|es|em)$/.test(y) && !/^[A-ZÄÖÜ]/.test(w[k]) && fremd < 2 && !/^(habe|haben|gegessen|danach|dieser|meine|hatte)$/.test(y)) { fremd++; continue; }
+            else break;
+          }
+          let menge = null, einh = null;
+          for (const y of vor) { const z = zahl(y); if (z !== null) menge = y === "paar" ? (x.f.u[0][0] === "Stück" ? 3 : null) : menge === null || menge === 1 ? z : menge * z; else einh ||= EINHEIT[y]; }
+          if (/^(bisschen|wenig|etwas)$/i.test(w[i - 1] || "")) menge = null;
+          if (menge === null && !einh) { if (x.viele) menge = x.f.n === "Kartoffel" ? 3 : 2; else if (x.f.u[0][1] < 10) menge = Math.round(20 / x.f.u[0][1]); }
+          const klang = w[i - 1] && /^kleine[rsnm]?$/i.test(w[i - 1]) ? .7 : w.slice(von, i).some(y => /^große[rsnm]?$/i.test(y)) ? 1.3 : 1;
+          hier.push({ f: x.f, g: Math.max(1, Math.round(gramm(x.f, menge, einh) * (einh && einh[1] === 1 ? 1 : klang))), mahl: tm, tage: gestern, menge, einh: einh?.[0] || null });
+          i += n - 1; von = i + 1; break;
+        }
+        if (nein) { if (!hier.length) imSatz.splice(0); continue; }
+        if (!WUNSCH.test(teil)) imSatz.push(...hier);
+        else hier.length = 0;
+      }
+      // "Shake mit 300 ml Milch und 50 g Haferflocken": dann zählen die Zutaten, nicht noch der Shake
+      if (/shake|smoothie/i.test(satz) && imSatz.filter(x => x.einh && x.menge).length > 1) for (let k = imSatz.length; k--;) if (/^(Proteinshake|Smoothie)$/.test(imSatz[k].f.n)) imSatz.splice(k, 1);
+      if (kontext) aus.push(...imSatz);
+      offen = kontext ? 2 : offen - 1;
+    }
+    // Zweimal dasselbe in einer Mahlzeit ist meist nur eine Wiederholung beim Erzählen
+    return aus.filter((x, i) => !aus.slice(0, i).some(y => y.f === x.f && y.mahl === x.mahl && y.tage === x.tage));
+  }
+
+  globalThis.Rechner = { suche, lies, gramm, erzaehlt };
 })();
