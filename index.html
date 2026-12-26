@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://luis-friedrich.github.io/medien/vorschau.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Filmbild: Mann im Anzug vor Neonlichtern, darüber der Name Luis Friedrich">
+<meta property="og:image:alt" content="Ein Gesicht, halb Mafioso vor rotem Neonlicht, halb Luis Friedrich, darunter sein Name">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0a0c0c">
 <link rel="icon" href="favicon.svg">
@@ -35,19 +35,24 @@
   </span>
 </nav>
 
-<!-- 1. Die erste Szene des Kurzfilms läuft von selbst -->
+<!-- 1. Derselbe Moment zweimal: links der Film, rechts Luis freigestellt, ohne KI. Die Linie dazwischen lässt sich ziehen.
+     Videos aus doppelbild.py, Film und Dreh liegen in einer Datei und laufen deshalb immer gleich -->
 <header class="gang" id="anfang">
-  <div class="buehne">
+  <div class="buehne" id="buehne">
+    <picture>
+      <source media="(max-aspect-ratio: 17/20)" srcset="medien/start-mobil-bild.webp">
+      <img class="standbild" src="medien/start-bild.webp" alt="Szene aus dem Kurzfilm Communication Difficulties: Ein Mafioso mit Schnurrbart steht nachts vor einem roten Rollladen" fetchpriority="high">
+    </picture>
+    <div class="doppelt" id="startbild" data-video="start" data-halb=".548,.542" data-frei=".3,-.05"></div>
     <p class="kennung">KI-Film</p>
-    <img class="standbild" src="medien/standbild.webp" alt="">
-    <video id="start" autoplay muted loop playsinline aria-label="Szene aus dem Kurzfilm Communication Difficulties: Ein Mann im Anzug geht nachts durch eine nasse Neonstraße und raucht"></video>
-    <h1 class="metall"><span id="vor"><img src="medien/name-luis.webp" alt="Luis" fetchpriority="high"></span> <span id="nach"><img src="medien/name-friedrich.webp" alt="Friedrich" fetchpriority="high"></span></h1>
+    <p class="kennung dreh">Ohne KI</p>
+    <h1 class="metall"><span id="vor"><img src="medien/name-luis.webp" alt="Luis"></span> <span id="nach"><img src="medien/name-friedrich.webp" alt="Friedrich"></span></h1>
     <p class="job">Runner, Produktionsassistenz und KI-Film. Hamburg.</p>
     <div class="buchen">
       <p>Buchbar für einzelne Drehtage oder ganze Produktionen.</p>
       <p><a href="tel:+4917621556517">Anrufen<span>: 0176 215 565 17</span></a> <a href="mailto:luisfriedrich01@gmail.com">Mail schreiben</a></p>
     </div>
-    <p class="untertitel" id="untertitel">Hallo, ich bin Luis aus Hamburg. Am Set packe ich überall mit an.</p>
+    <p class="untertitel" id="untertitel">Hallo, ich bin Luis aus Hamburg. Den Mafioso spiele ich selbst.</p>
     <button id="halt" type="button" hidden>Anhalten</button>
   </div>
 </header>
@@ -109,20 +114,23 @@
     </div>
     <div>
       <p>Ein italienischer Mafioso soll in Seoul etwas für seinen Boss abholen. Der Fischhändler versteht kein Wort.</p>
-      <p class="leise">Kurzfilm, 2026, gerade in Postproduktion. Die Szenen sind echt gespielt und gedreht. Figuren und Welt habe ich danach mit KI verwandelt.</p>
+      <p class="leise">Kurzfilm, 2026, gerade in Postproduktion. Den Mafioso spiele ich selbst. Die Szenen sind echt gespielt und gedreht, Figuren und Welt habe ich danach mit KI verwandelt.</p>
     </div>
   </div>
   <div class="fenster" id="fenster" tabindex="0" role="region" aria-label="Szenen aus dem Kurzfilm, mit den Pfeiltasten verschiebbar">
     <div class="spur" id="spur">
       <figure style="--h:100;--y:0"><video muted loop playsinline preload="none" poster="medien/szene-1.jpg" src="medien/szene-1.mp4" aria-label="Er liest eine Nachricht auf dem Handy"></video><figcaption lang="en">Go to the fish market.</figcaption></figure>
-      <figure style="--h:72;--y:14"><video muted loop playsinline preload="none" poster="medien/szene-2.jpg" src="medien/szene-2.mp4" aria-label="Er sieht sich in der Gasse um"></video></figure>
+      <figure style="--h:72;--y:14"><video muted loop playsinline preload="none" poster="medien/szene-2.jpg" src="medien/szene-2.mp4" data-dreh="medien/dreh-2.mp4" aria-label="Er sieht sich in der Gasse um"></video><figcaption class="echt">Das bin ich.</figcaption></figure>
       <figure style="--h:84;--y:-6"><video muted loop playsinline preload="none" poster="medien/szene-3.jpg" src="medien/szene-3.mp4" aria-label="Der Fischhändler schlägt mit dem Hackebeil zu"></video></figure>
       <figure style="--h:100;--y:0"><video muted loop playsinline preload="none" poster="medien/szene-4.jpg" src="medien/szene-4.mp4" aria-label="Der Mafioso redet mit den Händen"></video><figcaption lang="en">The stuff.</figcaption></figure>
       <figure style="--h:100;--y:0" class="dran"><video muted loop playsinline preload="none" poster="medien/szene-5.jpg" src="medien/szene-5.mp4" aria-label="Der Fischhändler versteht nicht, was er will"></video><figcaption lang="en">Stuffe?</figcaption></figure>
-      <figure style="--h:80;--y:8"><video muted loop playsinline preload="none" poster="medien/szene-6.jpg" src="medien/szene-6.mp4" aria-label="Der Mafioso telefoniert mit seinem Boss"></video><figcaption lang="en">The other side of the city, you fool.</figcaption></figure>
+      <figure style="--h:80;--y:8"><video muted loop playsinline preload="none" poster="medien/szene-6.jpg" src="medien/szene-6.mp4" data-dreh="medien/dreh-6.mp4" aria-label="Der Mafioso telefoniert mit seinem Boss"></video><figcaption lang="en">The other side of the city, you fool.</figcaption><figcaption class="echt">Und das auch.</figcaption></figure>
     </div>
   </div>
-  <button id="ruhe" type="button" hidden>Anhalten</button>
+  <div class="griffe">
+    <button id="drehzeigen" class="schild" type="button" aria-pressed="false" hidden>Ohne KI ansehen</button>
+    <button id="ruhe" type="button" hidden>Anhalten</button>
+  </div>
 </section>
 
 <!-- 4. Das Showreel liegt in seiner echten Timeline -->
@@ -149,19 +157,20 @@
   <figure class="rahmen"><img src="medien/luis.jpg" width="628" height="640" alt="Luis Friedrich lacht in die Kamera" loading="lazy"></figure>
   <div>
     <h2>Und das bin wirklich ich.</h2>
-    <p>Ich bin 25, komme aus Hamburg und studiere an der HTK Akademie Film Creation und AI.</p>
-    <p>Mein Ziel ist die Regie. Darauf will ich mich über die nächsten Jahre spezialisieren und selbst Regie führen. Den Weg dahin gehe ich über das Set, weil ich dort von jeder Abteilung lerne.</p>
-    <p>Aus über fünf Jahren in der Gastronomie kenne ich lange Tage, volle Häuser und Leute, die jetzt einen Kaffee brauchen.</p>
+    <p class="satz">Für meinen Film brauchte ich einen Mafioso in Seoul. Ich hatte ein Sakko, ein Handy und mich selbst.</p>
+    <p>So arbeite ich auch am Set: Ich nehme, was da ist, und kümmere mich, bis es läuft. Gelernt habe ich das in über fünf Jahren Gastronomie.</p>
+    <p>Mein Ziel ist die Regie, darauf spezialisiere ich mich über die nächsten Jahre. Deshalb will ich ans Set. Dort lerne ich von jeder Abteilung, und ihr habt jemanden, auf den ihr euch verlassen könnt.</p>
     <p>Ihr könnt mich als Runner, als Assistenz oder direkt in einer Abteilung buchen, für einzelne Drehtage oder ganze Produktionen, in Hamburg und Umgebung, auch in Berlin.</p>
-    <p>Ich spreche Deutsch und Englisch und arbeite mit Premiere Pro, After Effects, Photoshop, CapCut, Blender und Higgsfield.</p>
+    <p class="kurz">Ich bin 25, studiere an der HTK Akademie Film Creation und AI, spreche Deutsch und Englisch und arbeite mit Premiere Pro, After Effects, Photoshop, CapCut, Blender und Higgsfield.</p>
   </div>
 </section>
 </main>
 
 <footer class="kontakt" id="kontakt">
-  <video muted loop playsinline preload="none" poster="medien/gasse.jpg" src="medien/gasse.mp4" aria-hidden="true" tabindex="-1"></video>
-  <div>
+  <div class="doppelt" id="anrufbild" data-video="anruf" data-halb=".53,.5" data-frei="-.05,-.05"></div>
+  <div class="ruf">
     <h2>Noch jemanden fürs Set gesucht?</h2>
+    <p class="satz">Ruft an, ich gehe selbst ran.</p>
     <p class="wege"><a href="tel:+4917621556517">0176 215 565 17</a> <a href="mailto:luisfriedrich01@gmail.com">luisfriedrich01@gmail.com</a></p>
   </div>
   <p class="klein"><a href="impressum.html">Impressum und Datenschutz</a>

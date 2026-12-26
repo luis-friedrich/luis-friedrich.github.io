@@ -28,11 +28,8 @@ nav span{display:flex;gap:clamp(.8rem,2vw,2rem)}
 
 /* 1 Start */
 .buehne{position:relative;height:100svh;overflow:hidden}
-.standbild,#start{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.bewegt .standbild,html:not(.bewegt) #start{display:none}
-.bewegt .ersatz .standbild{display:block}
-.ersatz #start{display:none}
-.buehne::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,#0a0c0ccc);pointer-events:none}
+.standbild{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.buehne::after{content:"";position:absolute;inset:0;background:linear-gradient(#0a0c0c80,transparent 16%,transparent 42%,#0a0c0cb8 72%,#0a0c0ce6);pointer-events:none}
 #halt{position:absolute;z-index:3;right:var(--rand);bottom:1.1rem;border:0;background:none;color:var(--licht);font:inherit;font-size:1rem;text-shadow:0 0 6px #000;opacity:.75;cursor:pointer;padding:.4rem 0}
 #halt:hover{opacity:1;text-decoration:underline}
 #halt[hidden]{display:none}
@@ -115,11 +112,13 @@ figcaption{position:absolute;inset:auto 1rem 5%;font-size:clamp(1.3rem,2.4vw,2.5
 @keyframes flackern{0%,9%,17%,38%,46%{background:#100e0b}5%,12%,30%,42%,52%{background:#d8c29c}60%{background:#b79f78}}
 
 /* 6 Kontakt */
-.kontakt{position:relative;min-height:82svh;display:flex;flex-direction:column;justify-content:flex-end;padding:20vh var(--rand) 1.6rem;overflow:hidden}
-.kontakt video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.kontakt::after{content:"";position:absolute;inset:0;background:linear-gradient(#0a0c0c66,#0a0c0c22 35%,#0a0c0cd9)}
-.kontakt>div,.klein{position:relative;z-index:1}
-.kontakt h2{max-width:9em}
+.kontakt{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:20vh var(--rand) 1.6rem;overflow:hidden}
+.kontakt::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#0a0c0ce0,#0a0c0c99 34%,transparent 58%),linear-gradient(#0a0c0c66,transparent 30%,transparent 55%,#0a0c0cd9)}
+.ruf,.klein{position:relative;z-index:2}
+.ruf{pointer-events:none}
+.ruf a{pointer-events:auto}
+.kontakt h2{max-width:6.4em;font-size:clamp(2.7rem,5.6vw,6.2rem)}
+.ruf .satz{margin-top:1.4rem;font-size:clamp(1.25rem,1.8vw,1.8rem)}
 .wege{display:flex;flex-wrap:wrap;gap:.6rem 3.5rem;margin-top:2rem;font-size:clamp(1.3rem,2.6vw,2.6rem);color:var(--gelb)}
 .wege a:hover{text-decoration-thickness:3px}
 .klein{margin-top:9vh;font-size:1rem}
@@ -241,7 +240,7 @@ h1.metall{bottom:calc(14.5svh + 3rem + var(--plus))}
 }
 
 /* Filmstreifen anhalten */
-#ruhe{display:block;position:relative;margin:1.2rem var(--rand) 0 auto;min-height:2.75rem;padding:.4rem 0;border:0;background:none;color:var(--licht);font:inherit;font-size:1rem;opacity:.75;cursor:pointer}
+#ruhe{display:block;min-height:2.75rem;padding:.4rem 0;border:0;background:none;color:var(--licht);font:inherit;font-size:1rem;opacity:.75;cursor:pointer}
 #ruhe:hover{opacity:1;text-decoration:underline}
 #ruhe[hidden]{display:none}
 .steht .daddy i{animation:none}
@@ -255,4 +254,50 @@ h1.metall{bottom:calc(14.5svh + 3rem + var(--plus))}
   .gruppe{grid-template-columns:1fr}
   .gruppe h4{padding:.85rem 0 0}
   .gruppe li{padding-top:.2rem}
+}
+
+/* Doppelbild: KI-Film und Luis ohne KI in einem Bild, dazwischen die Messinglinie */
+.linie{--griff:54%}
+.kontakt .linie{--griff:26%}
+.doppelt{position:absolute;inset:0;overflow:hidden}
+.doppelt video{position:absolute;width:2px;height:2px;opacity:0;pointer-events:none}
+.doppelt canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.doppelt.da canvas{opacity:1}
+.buehne,.kontakt .doppelt{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize}
+.linie{position:absolute;z-index:1;left:0;top:0;bottom:0;width:0;visibility:hidden}
+.da .linie{visibility:visible}
+.linie::before{content:"";position:absolute;inset:0 auto 0 -1px;width:2px;background:linear-gradient(#c9a56a,#f6e3b8 40%,#c9a56a);box-shadow:0 0 12px #000a}
+.linie i{position:absolute;left:0;top:var(--griff,44%);width:3.1rem;height:3.1rem;translate:-50% -50%;border:1px solid var(--messing);border-radius:.9rem;
+  background:linear-gradient(var(--gelb),var(--gelb)) 50%/2px 1rem no-repeat,url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 16%22 fill=%22none%22 stroke=%22%23ffd84a%22 stroke-width=%222%22%3E%3Cpath d=%22M12 2L5 8l7 6M28 2l7 6-7 6%22/%3E%3C/svg%3E") 50%/2.1rem auto no-repeat,#0c0f0ee6;box-shadow:inset 0 0 0 3px #0c0f0e,inset 0 0 0 4px #c9a56a66,0 2px 14px #000a}
+.linie b{position:absolute;left:0;top:calc(var(--griff,44%) + 2.2rem);translate:-50% 0;font-weight:400;font-size:1rem;color:var(--gelb);text-shadow:0 0 3px #000,0 1px 8px #000;white-space:nowrap;transition:opacity .4s}
+.benutzt .linie b,.doppelt:not(.mitte) .linie b{opacity:0}
+.linie input{position:absolute;left:-1.6rem;top:calc(var(--griff,44%) - 1.6rem);width:3.2rem;height:3.2rem;margin:0;opacity:0;pointer-events:none}
+.linie input:focus-visible+i{outline:2px solid var(--gelb);outline-offset:5px}
+.kennung{transition:opacity .35s}
+.kennung.dreh{left:auto;right:var(--rand);top:4.4rem}
+.kennung.aus{opacity:0}
+html:not(.bewegt) .kennung{top:4.4rem}
+
+/* Knöpfe am Filmstreifen */
+.griffe{position:relative;display:flex;justify-content:space-between;align-items:center;gap:1rem;margin:1.6rem var(--rand) 0}
+.schild{min-height:2.75rem;padding:0 1.3rem;border:1px solid var(--messing);border-radius:.9rem;background:#0c0f0ecc;box-shadow:inset 0 0 0 3px #0c0f0e,inset 0 0 0 4px #c9a56a66;color:var(--gelb);font:inherit;cursor:pointer;transition:box-shadow .2s}
+.schild:hover{box-shadow:inset 0 0 0 3px #0c0f0e,inset 0 0 0 4px #c9a56a,0 0 16px #ffb45a88}
+.schild[hidden]{display:none}
+.film .echtbild{position:absolute;inset:0;height:100%;clip-path:inset(0 0 0 100%);transition:clip-path .8s cubic-bezier(.6,0,.2,1)}
+.dreh .echtbild{clip-path:inset(0)}
+.film figure{transition:opacity .5s}
+.dreh figure:not(:has([data-dreh])){opacity:.28}
+figcaption{transition:opacity .4s}
+.echt,.dreh figure:has([data-dreh]) figcaption:not(.echt){opacity:0}
+.dreh .echt{opacity:1}
+
+/* Text neben dem Foto: ein Satz groß, der Rest ruhig */
+.ich .satz{font-family:Federo,serif;font-size:clamp(1.5rem,2.3vw,2.5rem);line-height:1.18;letter-spacing:-.01em;max-width:21em;margin-top:1.6rem;text-wrap:pretty}
+.ich .kurz{font-size:1rem;opacity:.82}
+@media (max-width:800px){
+  .kennung.dreh{top:3.7rem}
+  .linie,.kontakt .linie{--griff:4.75rem}
+  .kontakt::after{background:linear-gradient(#0a0c0c66,transparent 22%,transparent 40%,#0a0c0cd9 66%,#0a0c0cf2)}
+  .kontakt h2{font-size:clamp(2.4rem,11vw,4rem)}
+  .kontakt{padding-top:56svh}
 }
