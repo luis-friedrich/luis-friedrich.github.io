@@ -371,10 +371,10 @@
     if (rest > 100) satz.push(`Wärst du so freundlich, noch ${nf.format(rest)} kcal zu essen?`);
     $("w-satz").textContent = satz.join(" ");
   }
-  // Blick in den Gang: 28 Bilder vom linken bis zum rechten Ende der Kopfdrehung, dazwischen wird übergeblendet.
+  // Blick in den Gang: 20 Bilder vom linken bis zum rechten Ende der Kopfdrehung, dazwischen wird übergeblendet.
   // Der Wächter schaut mal hierhin, mal dorthin. Seine Lampe ist gelb, solange etwas offen ist, sonst grün
   const gang = (() => {
-    const c = $("gang"), x = c.getContext("2d"), B = 560, H = 420, N = 28, bilder = {}, still = matchMedia("(prefers-reduced-motion: reduce)");
+    const c = $("gang"), x = c.getContext("2d"), B = 560, H = 448, N = 20, bilder = {}, still = matchMedia("(prefers-reduced-motion: reduce)");
     let farbe = "gelb", ort = .5, von = .5, ziel = .5, start = 0, dauer = 1, blinken = 0, zuletzt = 0, an = false, sichtbar = true;
     const bild = f => { if (!bilder[f]) { const b = bilder[f] = new Image(); b.onload = () => male(performance.now()); b.src = `bild/gang-${f}.webp`; } return bilder[f]; };
     const eins = (b, i) => x.drawImage(b, i % 4 * B, Math.floor(i / 4) * H, B, H, 0, 0, B, H);
