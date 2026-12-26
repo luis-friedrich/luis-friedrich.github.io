@@ -137,8 +137,8 @@ main { padding: 34px var(--rand2) 0 var(--rand); max-width: 1320px; margin: 0 au
 .leer { padding: 8px 0; }
 
 /* Heute: Armaturen */
-.armatur { display: grid; justify-items: center; gap: 12px; }
-.uhr { position: relative; width: min(82vw, 340px); aspect-ratio: 1; background: url(bild/uhr.webp) center / 100% 100%; filter: drop-shadow(0 14px 16px #000d); }
+.armatur { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 12px; }
+.uhr { position: relative; width: min(82vw, 340px, 100%); aspect-ratio: 1; background: url(bild/uhr.webp) center / 100% 100%; filter: drop-shadow(0 14px 16px #000d); }
 .uhr svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .uhr .einheit { font: 500 8px Jost, sans-serif; fill: #5a4630; text-anchor: middle; }
 .ziffern text { font: 400 12px Limelight, serif; fill: #2a2118; text-anchor: middle; }
@@ -212,8 +212,8 @@ main { padding: 34px var(--rand2) 0 var(--rand); max-width: 1320px; margin: 0 au
 #u-letzt { margin-top: 8px; } #u-pause { min-height: 1.5em; margin-top: 10px; font-weight: 600; font-size: 19px; color: var(--bernstein); text-align: center; font-variant-numeric: tabular-nums; }
 
 /* Ruhe */
-.glocke { display: grid; justify-items: center; gap: 4px; margin-top: -16px; }
-.bullauge { position: relative; width: min(92vw, 520px); aspect-ratio: 1; filter: drop-shadow(0 20px 24px #000d); }
+.glocke { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 4px; margin-top: -16px; }
+.bullauge { position: relative; width: min(100%, 520px); aspect-ratio: 1; filter: drop-shadow(0 20px 24px #000d); }
 .bullauge > img { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .tiefe { position: absolute; inset: 14%; border-radius: 50%; overflow: hidden; background: radial-gradient(90% 60% at 50% 0, #2f8f86, #0000 70%), linear-gradient(#0f5a5a, #062b31 45%, #020d12); box-shadow: inset 0 0 60px #000; }
 .tiefe canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -294,7 +294,7 @@ dialog h3 { margin-top: 26px; } #abgleich > * { margin-top: 10px; } #abgleich ol
   body { padding-bottom: calc(130px + env(safe-area-inset-bottom)); }
 }
 @media (min-width: 1100px) { [data-station=heute] { grid-template-columns: 420px 1fr; } .uhr { width: 380px; } [data-station=heute] .daddy { width: 220px; height: 176px; } }
-@media (max-width: 500px) { .glocke .wahl label { flex-basis: 44%; } }
+@media (max-width: 1000px) { .glocke .wahl label { flex-basis: 44%; } }
 @media (max-width: 380px) { .zwei { grid-template-columns: 1fr; } #unten button { font-size: 15px; } #unten i { width: 54px; height: 54px; } .posten { grid-template-columns: 1fr 70px auto; } .posten .wert { grid-column: 1 / 2; text-align: left; } }
 
 @media (prefers-reduced-motion: no-preference) {

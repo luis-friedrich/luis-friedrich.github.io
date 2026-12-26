@@ -41,15 +41,20 @@
       arbeiter.postMessage({ id, ton }, [ton.buffer]);
     });
   }
+  // Bei Lachen, Musik oder Stille wiederholt sich das Modell oder erfindet Abspanntexte
+  const sauber = t => t.replace(/(.{1,40}?[\s,.!?]+)\1{4,}/gsu, "$1").replace(/[^.!?]*(untertitel|amara\.org|fürs zuschauen|bis zum nächsten mal)[^.!?]*[.!?]*/giu, "").replace(/\s+/g, " ").trim();
   async function naechste() {
     if (laeuft || !schlange.length) return;
     laeuft = schlange.shift(); clearTimeout(schluss); stand = "Die Aufnahme wird vorbereitet."; zeige(); D.tonNeu();
     const a = laeuft;
     try {
-      a.text = await frag(await alsReihe(a.daten), a.id);
+      const ton = await alsReihe(a.daten);
+      a.text = ton.some(x => Math.abs(x) > .01) ? sauber(await frag(ton, a.id)) : "";
       eintragen(a); await D.tonSichern(a); stand = "";
     } catch (e) {
       console.warn("Auswertung", e);
+      // Der Arbeiter lädt sonst im Hintergrund weiter und meldet sich noch einmal
+      arbeiter?.terminate(); arbeiter = null;
       stand = navigator.onLine ? "Die Auswertung hat nicht geklappt. Tipp bei der Aufnahme auf Auswerten, um es noch einmal zu versuchen." : "Für die erste Auswertung brauchst du Internet. Tipp später bei der Aufnahme auf Auswerten.";
     }
     laeuft = null; zeige(); D.tonNeu(); globalThis.Archiv?.zeige();
@@ -92,6 +97,6 @@
       a.schon?.length ? h("p", {}, `Stand schon in der Liste: ${a.schon.join(", ")}`) : null,
       l.length ? h("button", { type: "button", class: "tinte", onclick: () => zurueck(a) }, "Rückgängig machen") : null)];
   }
-  globalThis.Hoeren = { karte, neu: a => { if (D.S().ohr && kann) rein(a); }, eintragen };
+  globalThis.Hoeren = { karte, sauber, neu: a => { if (D.S().ohr && kann) rein(a); }, eintragen };
   addEventListener("DOMContentLoaded", () => zeige());
 })();

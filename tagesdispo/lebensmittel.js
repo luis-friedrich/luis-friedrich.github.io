@@ -145,7 +145,9 @@ Curry|120|Portion:350|Thai Curry,Hähnchencurry,Gemüsecurry,Tikka Masala|8/7.5/
 Chili con Carne|105|Portion:400,Teller:400|Chili,Chili sin Carne|8/8.5/4
 Linsensuppe|80|Teller:350|Linseneintopf,Erbsensuppe,Eintopf|5/9.5/2
 Gemüsesuppe|35|Teller:350|Suppe,Hühnersuppe,Brühe|1.5/4.5/1
-Kürbissuppe|60|Teller:350|Tomatensuppe,Cremesuppe,Kartoffelsuppe|1.2/6/3.4
+Kürbissuppe|60|Teller:350|Cremesuppe|1.2/6/3.4
+Tomatensuppe|50|Teller:350||1.1/7/2
+Kartoffelsuppe|65|Teller:350||1.7/9/2.5
 Frühlingsrolle|220|Stück:70||5.5/25/10.5
 Gemüsepfanne|80|Portion:300|Wokgemüse,Ratatouille|2.5/7.5/4.2
 Salat|20|Portion:100,Schüssel:150|grüner Salat,Blattsalat,Kopfsalat,Eisbergsalat,Rucola|1.4/2/0.3

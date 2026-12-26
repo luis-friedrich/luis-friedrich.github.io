@@ -40,13 +40,13 @@
     return merker.get(f);
   };
 
-  function fast(a, b) {
-    const max = a.length > 6 ? 2 : 1;
-    if (a[0] !== b[0] || Math.abs(a.length - b.length) > max) return false;
+  // Wie viele Buchstaben falsch, zu viel oder zu wenig sind
+  function abstand(a, b) {
     let z = Array.from({ length: b.length + 1 }, (_, i) => i);
     for (let i = 1; i <= a.length; i++) { const n = [i]; for (let k = 1; k <= b.length; k++) n[k] = Math.min(z[k] + 1, n[k - 1] + 1, z[k - 1] + (a[i - 1] !== b[k - 1])); z = n; }
-    return z[b.length] <= max;
+    return z[b.length];
   }
+  const fast = (a, b) => { const max = a.length > 6 ? 2 : 1; return a[0] === b[0] && Math.abs(a.length - b.length) <= max && abstand(a, b) <= max; };
 
   // Treffer sortiert, beste zuerst. sicher = Name passt genau.
   function suche(text, liste) {
@@ -148,8 +148,23 @@
     const viele = l.f.u[0][0] === "Stück" && t !== l.f.n && worte(t).join() === worte(l.f.n).join() && /(n|e|er|s)$/.test(t);
     return { f: l.f, viele };
   }
-  function erzaehlt(text, liste) {
-    const aus = [], klein = text === text.toLowerCase();
+  // Die Spracherkennung schreibt gern "Protein-Riegel", "Tellernudeln" oder "Bolonese". Das wird hier geradegezogen
+  function glatt(text, liste) {
+    const ganz = new Set(), wort = new Map();
+    for (const f of liste) for (const n of [f.n, ...(f.a || [])]) { ganz.add(worte(n).join(" ")); for (const x of n.split(/[^\p{L}]+/u)) if (x) wort.set(worte(x)[0], x); }
+    const kennt = t => ganz.has(worte(t).join(" ")), gross = t => t[0].toUpperCase() + t.slice(1);
+    return text.replace(/(\p{L}{2,})-(\p{L}{2,})/gu, (m, a, b) => kennt(m) ? m : kennt(a + b.toLowerCase()) ? a + b.toLowerCase() : `${a} ${gross(b)}`)
+      .replace(/\p{L}+/gu, w => {
+        const s = worte(w)[0]; if (!s || wort.has(s)) return w;
+        const e = /^(teller|schüssel|schale|glas|tassen?|becher|portion(?:en)?|scheiben?|stück|flaschen?|dosen?)(\p{L}{3,})$/iu.exec(w);
+        if (e && kennt(e[2])) return `${e[1]} ${gross(e[2])}`;
+        if (s.length < 7 || !/^\p{Lu}/u.test(w)) return w;
+        const l = [...wort.keys()].filter(x => x.length > 6 && x[0] === s[0] && Math.abs(x.length - s.length) < 2 && abstand(s, x) === 1);
+        return l.length === 1 ? gross(wort.get(l[0])) : w;
+      });
+  }
+  function erzaehlt(gesagt, liste) {
+    const text = glatt(gesagt, liste), aus = [], klein = text === text.toLowerCase();
     let offen = 0, mahl = null;
     const saetze = text.replace(/(\d),(\d)/g, "$1.$2").replace(/\b(um|gegen|ab|bis)\s+(kurz (vor|nach)\s+)?(halb |viertel (vor |nach )?)?[\wäöü]+([:.]\d+)?(\s*uhr(\s+\w+)?)?(?=\s)/gi, m => /uhr|halb|viertel|\d/i.test(m) ? "" : m).replace(/\b\d{1,2}([:.]\d\d)?\s*Uhr\b/gi, "")
       .split(/[!?;\n]+|\.(?=\s|$)/);
@@ -163,7 +178,7 @@
       const imSatz = [];
       // Teilsätze einzeln prüfen: "Pizza wollte ich auch, hab ich aber nicht gegessen"
       let tm = mahl;
-      for (const teil of satz.split(/,|\s+(?:aber|sondern|dafür|doch|jedoch|obwohl|weil)\s+/i)) {
+      for (const teil of satz.split(/,|\s+(?:aber|sondern|dafür|doch|jedoch|obwohl|weil)\s+|\s+(?:und|dann)\s+(?=(?:dann\s+)?(?:morgens|vormittags|mittags|nachmittags|abends|nachts|zum\s+(?:frühstück|mittag|abend|nachtisch)|am\s+(?:vormittag|mittag|nachmittag|abend)))/i)) {
         const eigen = mahlzeit(teil); if (eigen !== null) tm = eigen;
         const nein = NICHT.test(teil) && !DOCH.test(teil), w = teil.trim().split(/\s+/).filter(Boolean), hier = [];
         let von = 0;
