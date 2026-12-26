@@ -365,15 +365,36 @@
   }
   function zeigeWache() {
     const { l, offen, next } = tagesstand(), fertig = l.length && !offen.length;
-    $("wache").classList.toggle("ruhig", !!fertig);
+    gang.stand(!!fertig);
     const rest = S.goal && tag === heute() ? S.goal - summe(essen(tag)) : 0;
     const satz = !l.length ? ["Dein Ablauf ist noch leer."] : fertig ? ["Ablauf erledigt. Gute Arbeit."] : [`Noch ${offen.length} offen. ${tag === heute() ? "Als Nächstes" : "Zuerst"}: ${next.text}${next.time ? ` um ${next.time} Uhr` : ""}.`];
     if (rest > 100) satz.push(`Wärst du so freundlich, noch ${nf.format(rest)} kcal zu essen?`);
     $("w-satz").textContent = satz.join(" ");
   }
-  $("gruss").addEventListener("click", () => {
-    Klang.wache(); const w = $("wache"); w.classList.remove("spricht"); void w.offsetWidth; w.classList.add("spricht"); setTimeout(() => { if (!speechSynthesis?.speaking) w.classList.remove("spricht"); }, 2400);
-  });
+  // Blick in den Gang: 28 Bilder vom linken bis zum rechten Ende der Kopfdrehung, dazwischen wird übergeblendet.
+  // Der Wächter schaut mal hierhin, mal dorthin. Seine Lampe ist gelb, solange etwas offen ist, sonst grün
+  const gang = (() => {
+    const c = $("gang"), x = c.getContext("2d"), B = 560, H = 420, N = 28, bilder = {}, still = matchMedia("(prefers-reduced-motion: reduce)");
+    let farbe = "gelb", ort = .5, von = .5, ziel = .5, start = 0, dauer = 1, blinken = 0, zuletzt = 0, an = false, sichtbar = true;
+    const bild = f => { if (!bilder[f]) { const b = bilder[f] = new Image(); b.onload = () => male(performance.now()); b.src = `bild/gang-${f}.webp`; } return bilder[f]; };
+    const eins = (b, i) => x.drawImage(b, i % 4 * B, Math.floor(i / 4) * H, B, H, 0, 0, B, H);
+    function dreh(z, s) { von = ort; ziel = z; start = performance.now(); dauer = s * 1000; }
+    function male(t) {
+      const neu = bild(farbe), b = neu.naturalWidth ? neu : bilder[farbe === "gelb" ? "gruen" : "gelb"]; if (!b?.naturalWidth) return;
+      const k = Math.min(1, (t - start) / dauer), e = k * k * (3 - 2 * k); ort = von + (ziel - von) * e;
+      const f = Math.min(N - 1, Math.max(0, (ort + (still.matches ? 0 : .016 * Math.sin(t / 900))) * (N - 1))), i = Math.floor(f), r = f - i;
+      x.globalCompositeOperation = "source-over"; x.globalAlpha = 1; eins(b, i); if (r > .02 && i < N - 1) { x.globalAlpha = r; eins(b, i + 1); }
+      // Beim Sprechen flackert die Lampe wie eine Signallampe
+      if (blinken > t && !still.matches) { const m = Math.sin(t / 61) + Math.sin(t / 97) > .1; x.globalAlpha = m ? .55 : .3; x.globalCompositeOperation = m ? "lighter" : "multiply"; eins(b, i); }
+      if (k === 1 && t - start > dauer + 1400 + 2600 * Math.abs(Math.sin(start)) && blinken < t) dreh(Math.random() < .35 ? .5 : ort < .5 ? .7 + Math.random() * .3 : Math.random() * .3, 2.6 + Math.random() * 2);
+    }
+    const lauf = t => { if (still.matches || !sichtbar || document.hidden) { an = false; return; } if (t - zuletzt > 40) { zuletzt = t; male(t); } requestAnimationFrame(lauf); };
+    const los = () => { if (!an && !still.matches && sichtbar && !document.hidden) { an = true; requestAnimationFrame(lauf); } else if (still.matches) male(performance.now()); };
+    new IntersectionObserver(l => { sichtbar = l[l.length - 1].isIntersecting; los(); }).observe(c);
+    document.addEventListener("visibilitychange", los);
+    return { stand: gruen => { farbe = gruen ? "gruen" : "gelb"; if (bild(farbe).complete) male(performance.now()); los(); }, schau: ms => { dreh(.5, .9); blinken = performance.now() + ms; }, ruhe: () => { blinken = 0; } };
+  })();
+  $("gruss").addEventListener("click", () => { Klang.wache(); gang.schau(1900); });
   // Durchsage: liest den Tag mit der Stimme des Geräts vor
   function durchsageText() {
     const { l, offen, next } = tagesstand(), e = essen(tag), g = Math.round(summe(e, true)), o = Math.round(summe(e, false)), w = wasser(tag);
@@ -388,7 +409,7 @@
   const sprechen = globalThis.speechSynthesis;
   let sprichtUhr = null;
   $("durchsage").hidden = !sprechen;
-  const sprichtEnde = () => { clearTimeout(sprichtUhr); $("durchsage").textContent = "Durchsage"; $("wache").classList.remove("spricht"); };
+  const sprichtEnde = () => { clearTimeout(sprichtUhr); $("durchsage").textContent = "Durchsage"; $("wache").classList.remove("spricht"); gang.ruhe(); };
   $("durchsage").addEventListener("click", () => {
     if ($("wache").classList.contains("spricht")) { sprechen.cancel(); sprichtEnde(); return; }
     tonStop(); neuZeigen(); Klang.gong();
@@ -396,7 +417,7 @@
     u.lang = "de-DE"; u.rate = .95; u.pitch = .8;
     u.voice = sprechen.getVoices().find(v => v.lang.startsWith("de") && v.localService) || null;
     u.onend = u.onerror = sprichtEnde;
-    $("durchsage").textContent = "Stopp"; $("wache").classList.add("spricht");
+    $("durchsage").textContent = "Stopp"; $("wache").classList.add("spricht"); gang.schau(12e4);
     // iOS verlangt den Start direkt im Tipp, deshalb überlappt der Gong nur kurz
     sprechen.cancel(); sprechen.speak(u);
     sprichtUhr = setTimeout(() => { if (!sprechen.speaking) sprichtEnde(); }, 4000);

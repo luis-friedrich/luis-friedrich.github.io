@@ -4,7 +4,7 @@ const DATEIEN = [
   "./", "app.css", "lebensmittel.js", "rechner.js", "klang.js", "app.js", "scanner.js", "automat.js", "koerper.js", "ruhe.js", "hoeren.js",
   "abgleich.js", "hoer-arbeiter.js", "jost.woff2", "limelight.woff2", "schreibmaschine.woff2", "manifest.webmanifest", "icon-180.png",
   "icon-512.png", "zxing.js", "zxing_reader.wasm",
-  "bild/bullauge.webp", "bild/daddy-gelb.webp", "bild/daddy-gruen.webp", "bild/faecher.webp", "bild/fenster.webp", "bild/geraet.webp",
+  "bild/bullauge.webp", "bild/gang-gelb.webp", "bild/gang-gruen.webp", "bild/faecher.webp", "bild/fenster.webp", "bild/geraet.webp",
   "bild/klammer.webp", "bild/knopf.webp", "bild/knopf2.webp", "bild/knopf3.webp", "bild/lampe-0.webp", "bild/lampe-1.webp", "bild/leiste.webp",
   "bild/m-buch-0.webp", "bild/m-buch-1.webp", "bild/m-essen-0.webp", "bild/m-essen-1.webp", "bild/m-heute-0.webp", "bild/m-heute-1.webp",
   "bild/m-koerper-0.webp", "bild/m-koerper-1.webp", "bild/m-ruhe-0.webp", "bild/m-ruhe-1.webp", "bild/muenze.webp", "bild/papier.webp",
