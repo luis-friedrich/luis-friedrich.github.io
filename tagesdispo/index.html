@@ -82,7 +82,7 @@
     <section class="feld speise" aria-labelledby="t-essen">
       <div class="kopf"><h2 id="t-essen">Essen</h2><button id="einkauf">Einkaufsliste</button></div>
       <form id="essen-form">
-        <label for="satz" id="satz-frage"></label>
+        <div class="kopf"><label for="satz" id="satz-frage"></label><button type="button" id="scan" class="voll">Scannen</button></div>
         <textarea id="satz" rows="2" placeholder="2 Brötchen mit Käse, Banane, 200 g Nudeln" autocomplete="off"></textarea>
         <div id="haeufig"></div>
         <div id="entwurf" aria-live="polite"></div>
@@ -114,6 +114,26 @@
   </form>
 </dialog>
 
+<dialog id="d-scan" aria-labelledby="dc-titel">
+  <form method="dialog">
+    <h2 id="dc-titel" tabindex="-1" autofocus>Produkt scannen</h2>
+    <div id="c-kamera">
+      <div class="sucher"><video id="c-video" playsinline muted aria-label="Bild der Kamera"></video><i></i></div>
+    </div>
+    <p id="c-status" class="klein" role="status"></p>
+    <div id="c-hand" class="zeile2"><label>Oder Nummer unter dem Strichcode eintippen<input id="c-nummer" inputmode="numeric" enterkeyhint="search" autocomplete="off" maxlength="14"></label><button id="c-suchen">Suchen</button></div>
+    <div id="c-produkt" hidden>
+      <div id="c-info"></div>
+      <div id="c-selbst"><label>Name<input id="c-name" maxlength="80" autocomplete="off"></label>
+      <label>kcal pro 100 g oder ml<input id="c-kcal" inputmode="decimal" autocomplete="off"></label></div>
+      <label><span>Wie viel hast du davon? (<span id="c-einheit"></span>)</span><input id="c-menge" inputmode="decimal" autocomplete="off"></label>
+      <div id="c-schnell" class="schnell"></div>
+      <p id="c-summe" class="summe" role="status"></p>
+    </div>
+    <div class="knoepfe"><button type="button" id="c-neu" class="weg2">Anderes scannen</button><button type="button" data-zu>Abbrechen</button><button type="button" id="c-ok" class="voll">Übernehmen</button></div>
+  </form>
+</dialog>
+
 <dialog id="d-suche" aria-labelledby="ds-titel">
   <form method="dialog" id="suche-form">
     <h2 id="ds-titel">Lebensmittel wählen</h2>
@@ -138,6 +158,7 @@
     <label>Menge in g oder ml<input id="m-g" inputmode="decimal" required autocomplete="off"></label>
     <label>Mahlzeit<select id="m-mahl"></select></label>
     <p id="m-kcal" class="klein"></p>
+    <div id="m-werte"></div>
     <div class="knoepfe"><button type="button" id="m-weg" class="weg">Löschen</button><button type="button" data-zu>Abbrechen</button><button class="voll">Speichern</button></div>
   </form>
 </dialog>
@@ -162,5 +183,6 @@
 <script src="lebensmittel.js"></script>
 <script src="rechner.js"></script>
 <script src="app.js"></script>
+<script src="scanner.js"></script>
 </body>
 </html>

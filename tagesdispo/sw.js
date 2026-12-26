@@ -1,6 +1,6 @@
 // Hält die App offline bereit: sofort aus dem Speicher, im Hintergrund wird die neue Fassung geholt.
-const LAGER = "tagesdispo-1";
-const DATEIEN = ["./", "app.css", "app.js", "rechner.js", "lebensmittel.js", "jost.woff2", "federo.woff2", "stadt.webp", "manifest.webmanifest", "icon-180.png", "icon-512.png"];
+const LAGER = "tagesdispo-2";
+const DATEIEN = ["./", "app.css", "app.js", "scanner.js", "rechner.js", "zxing.js", "zxing_reader.wasm", "lebensmittel.js", "jost.woff2", "federo.woff2", "stadt.webp", "manifest.webmanifest", "icon-180.png", "icon-512.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(LAGER).then(l => l.addAll(DATEIEN.map(d => new Request(d, { cache: "reload" })))).then(() => self.skipWaiting()));
 });

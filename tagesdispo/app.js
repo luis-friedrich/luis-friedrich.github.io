@@ -32,6 +32,9 @@
   const id = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
   const zahl = t => { const s = String(t).trim().replace(",", "."); return /^\d+(\.\d+)?$/.test(s) ? +s : NaN; };
   const gutZahl = (n, max) => typeof n === "number" && n >= 0 && n <= max;
+  // Nährwerte in g pro 100 g oder ml
+  const WERTE = [["e", "Eiweiß"], ["k", "Kohlenhydrate"], ["z", "davon Zucker"], ["f", "Fett"], ["s", "Salz"]];
+  const gutWerte = w => { const o = {}; for (const [k] of WERTE) if (gutZahl(w?.[k], 100)) o[k] = w[k]; return Object.keys(o).length ? o : undefined; };
   // Prüft Daten aus Speicher oder Sicherung und behält nur, was die App versteht
   function pruefe(r) {
     if (!r || typeof r !== "object" || !Array.isArray(r.plan) || !r.food || typeof r.food !== "object") return null;
@@ -49,11 +52,12 @@
     for (const [t, o] of Object.entries(r.done || {})) if (ISO.test(t) && o) s.done[t] = Object.fromEntries(Object.keys(o).filter(k => o[k]).map(k => [k, true]));
     for (const [t, l] of Object.entries(r.food)) if (ISO.test(t) && Array.isArray(l)) {
       s.food[t] = l.filter(x => x && typeof x.name === "string" && gutZahl(x.g, 1e5) && gutZahl(x.k, 1000))
-        .map(x => ({ id: String(x.id || id()), name: x.name, g: x.g, k: x.k, ml: !!x.ml, meal: MAHL[x.meal] ? x.meal : 3, eaten: !!x.eaten }));
+        .map(x => ({ id: String(x.id || id()), name: x.name, g: x.g, k: x.k, ml: !!x.ml, meal: MAHL[x.meal] ? x.meal : 3, eaten: !!x.eaten, w: gutWerte(x.w) }));
     }
     for (const f of Array.isArray(r.own) ? r.own : []) {
       if (f && typeof f.n === "string" && gutZahl(f.k, 1000) && Array.isArray(f.u) && f.u.length && f.u.every(u => Array.isArray(u) && u[1] > 0))
-        s.own.push({ n: f.n, k: f.k, u: f.u, a: (Array.isArray(f.a) ? f.a : []).filter(a => typeof a === "string") });
+        s.own.push({ n: f.n, k: f.k, u: f.u, a: (Array.isArray(f.a) ? f.a : []).filter(a => typeof a === "string"),
+          ml: !!f.ml, w: gutWerte(f.w), code: /^\d{8,14}$/.test(f.code) ? f.code : undefined, pack: gutZahl(f.pack, 1e5) && f.pack ? f.pack : undefined, note: /^[a-e]$/.test(f.note) ? f.note : undefined, nova: [1, 2, 3, 4].includes(f.nova) ? f.nova : undefined });
     }
     return s;
   }
@@ -305,7 +309,7 @@
     const l = haeufig();
     $("haeufig").replaceChildren(...(l.length ? [h("span", { class: "klein" }, "Oft gegessen"), ...l.map(e => h("button", { type: "button", "aria-pressed": String(extra.some(x => x.f.n === e.name)), onclick: () => {
       const da = extra.find(x => x.f.n === e.name);
-      if (da) extra = extra.filter(x => x !== da); else extra.push({ g: e.g, f: { n: e.name, k: e.k, ml: e.ml, u: [["Portion", e.g]], a: [] } });
+      if (da) extra = extra.filter(x => x !== da); else extra.push({ g: e.g, f: { n: e.name, k: e.k, ml: e.ml, w: e.w, u: [["Portion", e.g]], a: [] } });
       entwurf();
     } }, e.name))] : []));
   }
@@ -358,7 +362,7 @@
     e.preventDefault();
     if (!posten.length || posten.some(p => !p.f)) return;
     const gegessen = tag > heute() ? false : tag < heute() ? true : !geplant;
-    (S.food[tag] ||= []).push(...posten.filter(p => p.g > 0).map(p => ({ id: id(), name: p.f.n, g: p.g, k: p.f.k, ml: istMl(p.f), meal: mahl, eaten: gegessen })));
+    (S.food[tag] ||= []).push(...posten.filter(p => p.g > 0).map(p => ({ id: id(), name: p.f.n, g: p.g, k: p.f.k, ml: istMl(p.f), meal: mahl, eaten: gegessen, w: p.f.w })));
     $("satz").value = ""; wahl = {}; extra = []; mahl = geplant = null;
     document.activeElement?.blur?.();
     sichern(); entwurf();
@@ -404,9 +408,12 @@
   });
   $("p-weg").addEventListener("click", () => { beende(pAkt); $("d-plan").close(); sichern(); });
 
+  // Tabelle der Nährwerte für g Gramm
+  const kommaZahl = n => n.toLocaleString("de-DE", { maximumFractionDigits: n < 1 ? 2 : 1 });
+  const werteTabelle = (w, g) => w ? h("dl", { class: "werte" }, ...WERTE.filter(([k]) => w[k] !== undefined).map(([k, n]) => h("div", {}, h("dt", {}, n), h("dd", {}, `${kommaZahl(w[k] * g / 100)} g`)))) : "";
   let mAkt = null;
   $("m-mahl").append(...MAHL.map((m, i) => h("option", { value: String(i) }, m)));
-  const mZeigen = () => { const g = zahl($("m-g").value); $("m-kcal").textContent = g > 0 ? `${nf.format(g * mAkt.k / 100)} kcal, bei ${nf.format(mAkt.k)} kcal pro 100 ${mAkt.ml ? "ml" : "g"}` : "Trag eine Menge als Zahl ein."; };
+  const mZeigen = () => { const g = zahl($("m-g").value); $("m-werte").replaceChildren(werteTabelle(mAkt.w, g > 0 ? g : 0)); $("m-kcal").textContent = g > 0 ? `${nf.format(g * mAkt.k / 100)} kcal, bei ${nf.format(mAkt.k)} kcal pro 100 ${mAkt.ml ? "ml" : "g"}` : "Trag eine Menge als Zahl ein."; };
   function essenDialog(e) {
     mAkt = e; $("de-titel").textContent = e.name; $("m-g").value = String(e.g).replace(".", ","); $("m-mahl").value = e.meal;
     mZeigen(); $("d-essen").showModal();
@@ -490,6 +497,19 @@
     if (!n || !gutZahl(k, 950) || !(por > 0 && por < 1e4)) { $("e-fehler").textContent = "Gib einen Namen, die kcal pro 100 g (höchstens 950) und die Portion als Zahl an."; return; }
     waehle({ n, k, u: [["Portion", por]], a: [] }, true);
   });
+
+  // Schnittstelle für scanner.js
+  globalThis.Dispo = {
+    $, h, nf, zahl, gutZahl, gutWerte, werteTabelle, istMl,
+    bekannt: code => S.own.find(f => f.code === code),
+    // Merkt sich das Produkt und legt es in den Entwurf
+    uebernimm(f, g) {
+      S.own = S.own.filter(o => !(f.code && o.code === f.code) && o.n !== f.n);
+      S.own.unshift(f); sichern();
+      extra.push({ g, f }); entwurf();
+      $("entwurf").querySelector(".voll")?.scrollIntoView({ block: "center", behavior: "smooth" });
+    }
+  };
 
   // --- Einstellungen
   const zielFelder = () => { $("z-ziel").value = S.goal || ""; $("z-wasser").value = String(S.wgoal / 1000).replace(".", ","); };
