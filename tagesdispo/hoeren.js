@@ -74,7 +74,9 @@
     const neu = { ...f, a: [...new Set([...(f.a || []), w])] }; S.own.forEach(o => { o.a = (o.a || []).filter(a => a !== w); }); S.own = [neu, ...S.own.filter(o => o.n !== f.n)];
   }
   function vorschau() {
-    const text = $("h-text").value.trim(), box = $("h-funde"); $("h-hilfe").hidden = !!text;
+    const feld = $("h-text"), text = feld.value.trim(), box = $("h-funde"); $("h-hilfe").hidden = !!text;
+    // Das Feld wächst mit dem Text
+    feld.style.height = ""; if (text && feld.scrollHeight > feld.clientHeight) feld.style.height = `${feld.scrollHeight + feld.offsetHeight - feld.clientHeight}px`;
     if (!text) { raus.clear(); box.replaceChildren(); return; }
     const { funde, fremd } = lies(text, D.tag(), D.tag() === heute() ? uhr() : "12:00"), rein = funde.filter(x => !x.da && !raus.has(marke(x)));
     box.replaceChildren(...funde.map(x => h("div", { class: "ware" + (x.da ? " da" : raus.has(marke(x)) ? " raus" : "") }, h("span", {}, x.was, h("small", {}, [x.wert, x.da ? "steht schon da" : wann(x)].filter(Boolean).join(", "))),
