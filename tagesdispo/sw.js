@@ -1,8 +1,8 @@
 // Hält die App offline bereit: sofort aus dem Speicher, im Hintergrund wird die neue Fassung geholt.
-const LAGER = "tagesdispo-5";
+const LAGER = "tagesdispo-6";
 const DATEIEN = [
   "./", "app.css", "lebensmittel.js", "rechner.js", "melder.js", "klang.js", "app.js", "scanner.js", "automat.js", "koerper.js", "ruhe.js", "schlaf.js", "hoeren.js",
-  "abgleich.js", "hoer-arbeiter.js", "jost.woff2", "limelight.woff2", "schreibmaschine.woff2", "manifest.webmanifest", "icon-180.png",
+  "abgleich.js", "bruecke.js", "hoer-arbeiter.js", "jost.woff2", "limelight.woff2", "schreibmaschine.woff2", "manifest.webmanifest", "icon-180.png",
   "icon-512.png", "zxing.js", "zxing_reader.wasm",
   "bild/bullauge.webp", "bild/gang-gelb.webp", "bild/gang-gruen.webp", "bild/faecher.webp", "bild/fenster.webp", "bild/geraet.webp",
   "bild/klammer.webp", "bild/knopf.webp", "bild/knopf2.webp", "bild/knopf3.webp", "bild/lampe-0.webp", "bild/lampe-1.webp", "bild/leiste.webp",

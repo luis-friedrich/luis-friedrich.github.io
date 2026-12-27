@@ -288,7 +288,7 @@ fieldset { margin-top: 16px; } legend { padding: 0; font-size: 16px; color: var(
 #v-liste section { margin-top: 20px; } #v-liste h3 { display: flex; justify-content: space-between; align-items: center; }
 
 /* Mehrere Geräte */
-dialog h3 { margin-top: 26px; } #abgleich > * { margin-top: 10px; } #abgleich ol { margin: 10px 0 0; padding-left: 1.4em; } #abgleich li { margin-top: 8px; } #g-meldung { color: var(--bernstein); } #g-meldung:empty { display: none; }
+dialog h3 { margin-top: 26px; } #abgleich > * { margin-top: 10px; } #abgleich ol { margin: 10px 0 0; padding-left: 1.4em; } #abgleich li { margin-top: 8px; } #bruecke > * { margin-top: 10px; } #g-meldung, #w-meldung { color: var(--bernstein); } #g-meldung:empty, #w-meldung:empty { display: none; }
 .stoerung::after { content: "!"; position: absolute; right: 4px; bottom: 2px; width: 24px; height: 24px; border-radius: 50%; background: var(--rot); color: #fff; font: 700 17px/24px Jost, sans-serif; text-align: center; } .bild { position: relative; }
 
 /* --- Schott beim Öffnen --- */
