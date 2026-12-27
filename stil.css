@@ -168,18 +168,18 @@ figcaption{position:absolute;inset:auto 1rem 5%;font-size:clamp(1.3rem,2.4vw,2.5
 
 .kennung{border:0;border-radius:2px;padding:.28rem 1.3rem;font-size:.85rem;color:#1d150b;text-shadow:none;background:var(--niete) .35rem 50%/6px 6px no-repeat,var(--niete) calc(100% - .35rem) 50%/6px 6px no-repeat,linear-gradient(#f3e8d0,#cdbb97 55%,#a8946c);box-shadow:0 0 0 1px #3a2c17,0 3px 8px #000a}
 
-/* Drehs: eine Zeile pro Produktion, dazwischen feine Messinglinien */
+/* Drehs: zwei Spalten, links Abgedrehtes, rechts Kommendes, dazwischen feine Messinglinien */
 .hilfe{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem clamp(2rem,4vw,4.5rem);margin:clamp(2rem,6svh,4rem) 0 0}
 .hilfe dt{font:400 clamp(1.35rem,1.75vw,1.8rem)/1.15 Federo,serif;letter-spacing:-.01em;color:var(--lampe);text-wrap:balance}
 .hilfe dd{margin:.6rem 0 0;color:#cfc7b6;max-width:26em;text-wrap:pretty}
 .drehs{margin-top:clamp(2.5rem,8svh,6rem)}
-.drehs h3{font-size:clamp(1.3rem,1.7vw,1.7rem);color:var(--lampe);letter-spacing:0;padding-bottom:.9rem}
+.drehs h3{font-size:clamp(1.9rem,2.7vw,2.8rem);color:var(--licht);letter-spacing:-.01em;padding-bottom:clamp(1.2rem,2.4vw,2rem)}
 .drehs ul{list-style:none;padding:0}
-.drehs li{display:grid;grid-template-columns:1.5fr 1.5fr 1.1fr auto;gap:.2rem 2.5rem;align-items:baseline;padding:.85rem 0;border-top:1px solid #c9a56a4d}
-.drehs>ul{border-bottom:1px solid #c9a56a4d}
+.drehs li{display:grid;grid-template-columns:1fr auto;gap:.35rem 1.5rem;align-items:baseline;padding:1.1rem 0;border-top:1px solid #c9a56a4d}
 .drehs b{font:400 clamp(1.35rem,1.75vw,1.8rem)/1.15 Federo,serif;letter-spacing:-.01em}
 .drehs span{color:#cfc7b6}
-.drehs time{color:var(--leise);min-width:8.5em;text-align:right}
+.drehs time{color:var(--leise);text-align:right;grid-area:1/2}
+.drehs span:nth-of-type(2){text-align:right}
 .drehs summary{cursor:pointer;color:var(--lampe);padding:.9rem 0;width:max-content}
 .drehs summary:hover{text-decoration:underline}
 
@@ -206,8 +206,6 @@ figcaption{position:absolute;inset:auto 1rem 5%;font-size:clamp(1.3rem,2.4vw,2.5
   .film::before,.schnitt::before{top:1.4rem}
   .rahmen{margin:0 var(--rand)}
   .hilfe{grid-template-columns:1fr;gap:1.5rem}
-  .drehs li{grid-template-columns:1fr auto;gap:.1rem 1rem}
-  .drehs b,.drehs span:nth-of-type(1){grid-column:1/-1}
 }
 
 /* Easter Egg: ein winziger Big Daddy winkt neben dem Impressum, unter der Maus werden seine Augen grün.
@@ -245,15 +243,19 @@ h1.metall{bottom:calc(14.5svh + 3rem + var(--plus))}
 #ruhe[hidden]{display:none}
 .steht .daddy i{animation:none}
 
-/* Drehs in Gruppen */
-.gruppe{display:grid;grid-template-columns:10rem 1fr;gap:0 2rem;border-top:1px solid #c9a56a4d}
-.gruppe:last-of-type{border-bottom:1px solid #c9a56a4d}
-.gruppe h4{font:inherit;color:var(--leise);padding:.95rem 0}
-.gruppe li:first-child{border-top:0}
+/* Drehs in zwei Spalten */
+.spalten{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(2.5rem,6vw,7rem)}
+.gruppe h4{font:400 clamp(1.3rem,1.6vw,1.6rem)/1.2 Federo,serif;color:var(--lampe);padding-bottom:.7rem}
+.gruppe ul{border-bottom:1px solid #c9a56a4d}
+.gruppe li:first-child{border-top-color:var(--messing)}
+@media (max-width:1000px){
+  .drehs li{gap:.1rem 1rem}
+  .drehs b,.drehs span:nth-of-type(1){grid-column:1/-1}
+  .drehs time{grid-area:3/2}
+  .drehs span:nth-of-type(2){text-align:left}
+}
 @media (max-width:800px){
-  .gruppe{grid-template-columns:1fr}
-  .gruppe h4{padding:.85rem 0 0}
-  .gruppe li{padding-top:.2rem}
+  .spalten{grid-template-columns:1fr;gap:2.2rem}
 }
 
 /* Doppelbild: KI-Film und Luis ohne KI in einem Bild, dazwischen die Messinglinie */
