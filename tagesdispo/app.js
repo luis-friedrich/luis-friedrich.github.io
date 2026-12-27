@@ -137,11 +137,36 @@
     $("datum-tag").textContent = d.toLocaleDateString("de-DE", { weekday: "long" });
     $("datum").textContent = d.toLocaleDateString("de-DE", { day: "numeric", month: "long" });
     $("heute").hidden = tag === heute();
-    const h1 = $("hinweis");
-    const safariIpad = !navigator.standalone && !matchMedia("(display-mode: standalone)").matches && (/iPad|iPhone/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1));
-    h1.textContent = speicherFehler ? "Deine Einträge können hier nicht gespeichert werden. Prüfe, ob du im privaten Modus surfst oder der Speicher voll ist."
-      : "So wird daraus eine App: in Safari auf Teilen tippen, dann „Zum Home-Bildschirm“. Trag erst danach etwas ein, die App hat ihren eigenen Speicher.";
-    h1.hidden = !speicherFehler && !safariIpad;
+    zeigeHinweis();
+  }
+
+  // Im Browser: wie daraus eine App wird. In der noch leeren App: wie der Stand vom anderen Gerät herkommt
+  const alsApp = !!navigator.standalone || matchMedia("(display-mode: standalone)").matches;
+  const telefon = /iPhone/.test(navigator.userAgent), apple = telefon || /iPad/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  // Fenster in anderen Apps nennen sich nicht Safari und können nichts auf den Home-Bildschirm legen
+  const safari = /Version\/[\d.]+.*Safari\//.test(navigator.userAgent);
+  let hinweisArt = null;
+  function zeigeHinweis() {
+    const leer = !S.plan.length && ![S.food, S.gew, S.schlaf, S.water, S.notes, S.train].some(o => o && Object.keys(o).length);
+    let verbunden = false; try { verbunden = !!localStorage.getItem("tagesdispo-abgleich"); } catch {}
+    const art = speicherFehler ? "fehler" : apple && !alsApp ? "einbau" : alsApp && leer && !verbunden ? "umzug" : "", kasten = $("hinweis");
+    kasten.hidden = !art;
+    if (art === hinweisArt) return;
+    hinweisArt = art;
+    const geraet = telefon ? "iPhone" : "iPad";
+    kasten.replaceChildren(...(art === "fehler" ? [h("p", {}, "Deine Einträge können hier nicht gespeichert werden. Prüfe, ob du im privaten Modus surfst oder der Speicher voll ist.")]
+      : art === "einbau" ? [h("h2", {}, `Hol sie dir aufs ${geraet}`),
+        h("ol", {}, h("li", {}, safari ? "Bist du aus einer anderen App hierher gekommen, tipp zuerst auf den Kompass. Er öffnet Safari." : "Kopier den Link und öffne ihn in Safari. Von hier aus geht es nicht."),
+          h("li", {}, "Tipp in Safari auf Teilen, das Quadrat mit dem Pfeil. Fehlt es, steckt es im Menü neben der Adresse."),
+          h("li", {}, "Wähl „Zum Home-Bildschirm“ und dann „Hinzufügen“."),
+          h("li", {}, "Öffne die App vom Home-Bildschirm. Trag erst dort etwas ein, sie hat ihren eigenen Speicher.")),
+        h("button", { type: "button", class: "leicht", onclick: async e => {
+          const k = e.currentTarget;
+          try { await navigator.clipboard.writeText(location.origin + location.pathname); k.textContent = "Link kopiert"; } catch { k.textContent = "Das Kopieren hat nicht geklappt"; }
+        } }, "Link kopieren")]
+      : art === "umzug" ? [h("h2", {}, "Schon auf einem anderen Gerät dabei?"),
+        h("p", {}, "Verbinde beide Geräte, dann steht hier derselbe Stand. Fängst du neu an, trag einfach etwas ein."),
+        h("button", { type: "button", class: "leicht", onclick: () => { $("mehr").click(); $("abgleich").previousElementSibling.scrollIntoView(); } }, "Geräte verbinden")] : []));
   }
 
   // Wochentage als Stockwerksanzeige: sieben Felder im Halbkreis, der Zeiger steht auf dem gewählten Tag

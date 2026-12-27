@@ -1,5 +1,5 @@
 // Hält die App offline bereit: sofort aus dem Speicher, im Hintergrund wird die neue Fassung geholt.
-const LAGER = "tagesdispo-6";
+const LAGER = "tagesdispo-7";
 const DATEIEN = [
   "./", "app.css", "lebensmittel.js", "rechner.js", "melder.js", "klang.js", "app.js", "scanner.js", "automat.js", "koerper.js", "ruhe.js", "schlaf.js", "hoeren.js",
   "abgleich.js", "bruecke.js", "hoer-arbeiter.js", "jost.woff2", "limelight.woff2", "schreibmaschine.woff2", "manifest.webmanifest", "icon-180.png",

@@ -124,7 +124,7 @@ h1 { position: relative; font: 400 clamp(26px, 7.4vw, 50px)/1.08 Limelight, Jost
 main { padding: 34px var(--rand2) 0 var(--rand); max-width: 1320px; margin: 0 auto; }
 .station { display: grid; gap: 66px 26px; align-items: start; }
 .station > * { min-width: 0; }
-#hinweis { margin: 0 0 50px; }
+#hinweis { margin: 0 0 50px; } #hinweis ol { margin: 0; padding-left: 1.5em; } #hinweis li { margin-top: 8px; } #hinweis .leicht { margin-top: 10px; color: var(--stempel); }
 .zeile { display: grid; grid-template-columns: auto 1fr; align-items: center; min-height: 54px; border-bottom: 1px solid var(--rille); box-shadow: 0 1px 0 var(--glanz); }
 .zeile > label { display: grid; place-items: center; width: 48px; height: 50px; margin-left: -6px; cursor: pointer; }
 .zeile > button { display: grid; grid-template-columns: auto 1fr auto; gap: 0 12px; align-items: center; width: 100%; min-height: 50px; padding: 6px 0; text-align: left; }
