@@ -43,11 +43,18 @@
     if (!r || typeof r !== "object" || !Array.isArray(r.plan) || !r.food || typeof r.food !== "object") return null;
     const s = { v: 1, plan: [], done: {}, food: {}, own: [], goal: gutZahl(r.goal, 20000) && r.goal ? r.goal : null,
       wgoal: gutZahl(r.wgoal, 10000) && r.wgoal ? r.wgoal : 2000, water: {}, notes: {}, shop: {}, stumm: r.stumm === true, preise: [], kauf: [],
-      pgoal: gutZahl(r.pgoal, 500) && r.pgoal ? r.pgoal : null, korp: null, gew: {}, gerichte: [], ueb: [], train: {}, ruhe: {}, filme: [], ohr: r.ohr === true };
+      pgoal: gutZahl(r.pgoal, 500) && r.pgoal ? r.pgoal : null, korp: null, gew: {}, gerichte: [], ueb: [], train: {}, ruhe: {}, filme: [], hoert: r.hoert !== false,
+      schlaf: {}, sziel: gutZahl(r.sziel, 720) && r.sziel >= 300 ? r.sziel : 480, vorlauf: gutZahl(r.vorlauf, 300) ? r.vorlauf : 60 };
     const ko = r.korp;
     if (ko && gutZahl(ko.cm, 250) && gutZahl(ko.jahr, 2100) && gutZahl(ko.akt, 3) && typeof ko.rate === "number" && Math.abs(ko.rate) <= 1)
       s.korp = { cm: ko.cm, jahr: ko.jahr, akt: ko.akt, rate: ko.rate, sex: ko.sex === "m" || ko.sex === "w" ? ko.sex : "", zielkg: gutZahl(ko.zielkg, 400) && ko.zielkg ? ko.zielkg : null };
     for (const [t, n] of Object.entries(r.gew || {})) if (ISO.test(t) && gutZahl(n, 400) && n >= 20) s.gew[t] = n;
+    // Nacht vor dem Tag t: i hingelegt, l Minuten bis zum Einschlafen, a aufgewacht, d nur die Dauer, f erholt von 1 bis 5
+    const zeitOk = x => typeof x === "string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(x);
+    for (const [t, n] of Object.entries(r.schlaf || {})) if (ISO.test(t) && n && typeof n === "object") {
+      const o = {}; if (zeitOk(n.i)) o.i = n.i; if (zeitOk(n.a)) o.a = n.a; if (gutZahl(n.l, 240)) o.l = Math.round(n.l); if (gutZahl(n.d, 960) && n.d) o.d = Math.round(n.d); if ([1, 2, 3, 4, 5].includes(n.f)) o.f = n.f;
+      if (o.i || o.a || o.d || o.f) s.schlaf[t] = o;
+    }
     for (const [t, n] of Object.entries(r.ruhe || {})) if (ISO.test(t) && gutZahl(n, 86400)) s.ruhe[t] = n;
     for (const g of Array.isArray(r.gerichte) ? r.gerichte : []) if (g && typeof g.n === "string" && Array.isArray(g.l)) {
       const l = g.l.filter(x => x && typeof x.name === "string" && gutZahl(x.g, 1e5) && gutZahl(x.k, 1000)).map(x => ({ name: x.name, g: x.g, k: x.k, ml: !!x.ml, w: gutWerte(x.w) || WERTE_VON.get(x.name) }));
@@ -177,7 +184,8 @@
     if (!liste.length) aus.push(h("div", { class: "leer" }, h("p", {}, "Noch nichts geplant. Fang mit einer Routine an:"),
       h("div", { class: "schnell" }, ...[["Aufstehen", "07:00"], ["Wasser trinken", "09:00"], ["Sport", "18:00"], ["Lesen", "22:00"]]
         .map(([text, time]) => h("button", { type: "button", class: "knopf2", onclick: () => planDialog({ text, time, days: [0, 1, 2, 3, 4, 5, 6] }) }, text)))));
-    $("plan").replaceChildren(...aus);
+    const n = globalThis.Schlaf?.zeilen(tag) || {};
+    $("plan").replaceChildren(...(n.oben ? [n.oben] : []), ...aus, ...(n.unten ? [n.unten] : []));
   }
   // Wie viele fällige Tage in Folge die Routine erledigt wurde. Der angezeigte Tag zählt erst, wenn er abgehakt ist.
   function serie(p) {
@@ -285,12 +293,12 @@
     h("div", {}, h("input", { value: a.titel || "", placeholder: "Titel geben", maxlength: "60", "aria-label": `Titel der Aufnahme von ${a.zeit} Uhr`, enterkeyhint: "done",
       onkeydown: e => { if (e.key === "Enter") { e.preventDefault(); e.target.blur(); } },
       onchange: async e => { a.titel = e.target.value.trim(); try { await dbTu("readwrite", o => o.put(a)); } catch { $("t-status").textContent = "Der Titel konnte nicht gespeichert werden."; } } }),
-      h("small", {}, `${a.zeit} Uhr, ${dauer(a.dauer)}`), ...(globalThis.Hoeren?.karte(a) || [])),
+      h("small", {}, `${a.zeit} Uhr, ${dauer(a.dauer)}`)),
     h("button", { type: "button", class: "leicht", "aria-label": `Aufnahme von ${a.zeit} Uhr löschen`, onclick: async () => {
       if (!confirm(`Aufnahme von ${a.zeit} Uhr löschen?`)) return;
       if (tonId === a.id) tonStop();
       try { await dbTu("readwrite", o => o.delete(a.id)); } catch {} neuZeigen();
-    } }, "Löschen"));
+    } }, "Löschen"), h("div", { class: "gehoert" }, ...(globalThis.Hoeren?.karte(a) || [])));
   async function zeigeTon() {
     const t = tag; let l = [];
     try { l = await dbTu("readonly", o => o.index("tag").getAll(t)); } catch {}
@@ -346,6 +354,7 @@
     for (const [t, o] of Object.entries(S.done)) if (t <= h) n += 10 * Object.keys(o).length;
     for (const t of new Set([...Object.keys(S.water), ...Object.keys(S.food)])) if (t <= h) n += Math.min(10, 2 * Math.floor(wasser(t) / 500));
     if (S.korp?.rate > 0 && S.goal) n += 10 * Object.keys(S.food).filter(t => t <= h && summe(essen(t), true) >= S.goal).length;
+    n += 5 * Object.entries(S.schlaf).filter(([t, x]) => t <= h && (x.d || x.i && x.a)).length;
     n += 20 * Object.keys(S.train).filter(t => t <= h).length + 10 * Object.entries(S.ruhe).filter(([t, s]) => t <= h && s >= 110).length;
     return n - S.kauf.reduce((s, k) => s + k.p, 0);
   }
@@ -369,6 +378,7 @@
     const rest = S.goal && tag === heute() ? S.goal - summe(essen(tag)) : 0;
     const satz = !l.length ? ["Dein Ablauf ist noch leer."] : fertig ? ["Ablauf erledigt. Gute Arbeit."] : [`Noch ${offen.length} offen. ${tag === heute() ? "Als Nächstes" : "Zuerst"}: ${next.text}${next.time ? ` um ${next.time} Uhr` : ""}.`];
     if (rest > 100) satz.push(`Wärst du so freundlich, noch ${nf.format(rest)} kcal zu essen?`);
+    const nacht = globalThis.Schlaf?.satz(tag); if (nacht) satz.push(nacht);
     $("w-satz").textContent = satz.join(" ");
   }
   // Blick in den Gang: 20 Bilder vom linken bis zum rechten Ende der Kopfdrehung, dazwischen wird übergeblendet.
@@ -400,6 +410,7 @@
     const { l, offen, next } = tagesstand(), e = essen(tag), g = Math.round(summe(e, true)), o = Math.round(summe(e, false)), w = wasser(tag);
     const s = [datum(tag).toLocaleDateString("de-DE", { weekday: "long", day: "numeric", month: "long" }) + "."];
     s.push(!l.length ? "Im Ablauf steht nichts." : !offen.length ? "Im Ablauf ist alles erledigt." : `Im Ablauf ${offen.length === 1 ? "ist noch ein Punkt" : `sind noch ${offen.length} Punkte`} offen. ${tag === heute() ? "Als Nächstes" : "Zuerst"}: ${next.text}${next.time ? `, um ${next.time} Uhr` : ""}.`);
+    const nacht = globalThis.Schlaf?.vorlesen(tag); if (nacht) s.push(nacht);
     if (tag <= heute()) s.push(`Gegessen: ${g} Kilokalorien und ${Math.round(makro(e.filter(x => x.eaten), "e"))} Gramm Eiweiß.`);
     if (o) s.push(`Geplant: ${tag <= heute() ? "noch " : ""}${o} Kilokalorien.`);
     if (tag <= heute()) s.push(w >= S.wgoal ? "Das Wasserziel ist erreicht." : `Beim Wasser fehlen noch ${((S.wgoal - w) / 1000).toLocaleString("de-DE", { maximumFractionDigits: 2 })} Liter.`);
@@ -767,7 +778,7 @@ Thunfischbrot|Brot:90,Thunfisch:130,Mayonnaise:15`.split("\n").map(z => {
 
   // Schnittstelle für scanner.js
   globalThis.Dispo = {
-    TAGE, S: () => S, sichern, pruefe, id,
+    TAGE, S: () => S, sichern, pruefe,
     // Übernimmt den Stand eines anderen Geräts
     setze(neu) {
       const s = pruefe(neu), n = $("notiz"); if (!s) return;
@@ -775,7 +786,7 @@ Thunfischbrot|Brot:90,Thunfisch:130,Mayonnaise:15`.split("\n").map(z => {
       // Wird gerade an der Notiz geschrieben, bleibt der Cursor, wo er ist
       if (document.activeElement === n && n.value !== (S.notes[tag] || "")) { const rest = n.value.length - n.selectionStart; n.value = S.notes[tag] || ""; n.selectionStart = n.selectionEnd = n.value.length - rest; }
     },
-    heute, plus, wtag, datum, essen, summe, makro, ziele, kcal, wasser, muenzen, giltAm, haken, melde, frage, wahlFelder, vorrat, eintraege, jetztMahl, uhr, zeige, kommaZahl, zahlFeld, geh, tonKarte, tonStop, tonNeu: zeigeTon,
+    heute, plus, wtag, datum, essen, summe, makro, ziele, kcal, wasser, muenzen, giltAm, haken, melde, frage, wahlFelder, vorrat, eintraege, jetztMahl, uhr, zeige, kommaZahl, zahlFeld, geh, seite, sucheDialog, id, datumKurz: t => datum(t).toLocaleDateString("de-DE", { day: "numeric", month: "short" }), tonKarte, tonStop, tonNeu: zeigeTon,
     tag: () => tag, tonSichern: a => dbTu("readwrite", o => o.put(a)), alleTon: () => dbTu("readonly", o => o.getAll()),
     $, h, nf, zahl, gutZahl, gutWerte, werteTabelle, istMl,
     bekannt: code => S.own.find(f => f.code === code),
@@ -789,7 +800,7 @@ Thunfischbrot|Brot:90,Thunfisch:130,Mayonnaise:15`.split("\n").map(z => {
   };
 
   // --- Einstellungen
-  const zielFelder = () => { $("z-ziel").value = S.goal || ""; $("z-eiweiss").value = S.pgoal || ""; $("z-wasser").value = String(S.wgoal / 1000).replace(".", ","); };
+  const zielFelder = () => { $("z-ziel").value = S.goal || ""; $("z-eiweiss").value = S.pgoal || ""; $("z-wasser").value = String(S.wgoal / 1000).replace(".", ","); $("z-schlaf").value = zahlFeld(S.sziel / 60); $("z-vorlauf").value = S.vorlauf; };
   $("mehr").addEventListener("click", () => { zielFelder(); $("z-ton").checked = !S.stumm; $("z-status").textContent = ""; $("d-mehr").showModal(); });
   $("d-mehr").querySelector("form").addEventListener("submit", e => {
     const t = $("z-ziel").value.trim(), n = zahl(t.replace(/\.(?=\d{3}$)/, ""));
@@ -798,7 +809,10 @@ Thunfischbrot|Brot:90,Thunfisch:130,Mayonnaise:15`.split("\n").map(z => {
     if (et && !(en > 0 && en <= 500)) { e.preventDefault(); $("z-status").textContent = "Das Eiweißziel muss zwischen 1 und 500 g liegen."; return; }
     const w = zahl($("z-wasser").value);
     if (!(w >= 0.25 && w <= 10)) { e.preventDefault(); $("z-status").textContent = "Das Wasserziel muss zwischen 0,25 und 10 Litern liegen."; return; }
-    S.goal = t ? Math.round(n) : null; S.pgoal = et ? Math.round(en) : null; S.wgoal = Math.round(w * 1000); S.stumm = !$("z-ton").checked; sichern(); Klang.klack();
+    const sz = zahl($("z-schlaf").value), vl = zahl($("z-vorlauf").value);
+    if (!(sz >= 5 && sz <= 12)) { e.preventDefault(); $("z-status").textContent = "Das Schlafziel muss zwischen 5 und 12 Stunden liegen."; return; }
+    if (!(vl >= 0 && vl <= 300)) { e.preventDefault(); $("z-status").textContent = "Die Zeit am Morgen muss zwischen 0 und 300 Minuten liegen."; return; }
+    S.sziel = Math.round(sz * 60); S.vorlauf = Math.round(vl); S.goal = t ? Math.round(n) : null; S.pgoal = et ? Math.round(en) : null; S.wgoal = Math.round(w * 1000); S.stumm = !$("z-ton").checked; sichern(); Klang.klack();
   });
   $("z-sichern").addEventListener("click", async () => {
     const datei = new File([JSON.stringify(S)], `tagesdispo-${heute()}.json`, { type: "application/json" });
@@ -827,7 +841,7 @@ Thunfischbrot|Brot:90,Thunfisch:130,Mayonnaise:15`.split("\n").map(z => {
     if (document.hidden) { if (recorder?.state === "recording") recorder.stop(); return; }
     const n = heute();
     if (n !== zuletztHeute) { const mit = tag === zuletztHeute && !$("satz").value && !extra.length && !recorder && document.activeElement !== $("notiz") && !document.querySelector("dialog[open]"); zuletztHeute = n; if (mit) geh(n); else zeige(); }
-    else if (tag === n && !$("plan").contains(document.activeElement)) zeigePlan();
+    else if (tag === n && !$("plan").contains(document.activeElement)) { zeigePlan(); globalThis.Schlaf?.zeige(); }
   }
   document.addEventListener("visibilitychange", wach);
   setInterval(wach, 30000);
@@ -843,6 +857,9 @@ Thunfischbrot|Brot:90,Thunfisch:130,Mayonnaise:15`.split("\n").map(z => {
   let start = null;
   try { start = localStorage.getItem(KEY + "-seite"); } catch {}
   seite(["heute", "essen", "koerper", "ruhe", "buch"].includes(start) ? start : "heute");
+
+  // Gleich ins Diktierfeld: die Tastatur geht nur auf, wenn der Fokus direkt im Tipp gesetzt wird
+  $("erzaehlen").addEventListener("click", () => { Klang.klack(); seite("buch"); $("h-text").focus(); $("h-text").scrollIntoView({ block: "center" }); });
 
   // Die anderen Dateien hängen sich erst ein, dann wird alles gezeigt
   addEventListener("DOMContentLoaded", () => { zeige(); entwurf(); zeigeTon(); zielGlocke(true); });

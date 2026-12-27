@@ -5,8 +5,10 @@
   const D = Dispo, { $, h, uhr } = D;
   const API = "https://api.github.com", LAGER = "tagesdispo-daten", DATEI = "stand.json", ZUGANG = "tagesdispo-abgleich", BASIS = "tagesdispo-basis";
   // Diese Einstellungen gelten je Gerät
-  const EIGEN = ["stumm", "ohr"];
-  let zugang = null, basis = null, sha = null, etag = null, laeuft = false, nochmal = false, warte = null, meldung = "", fehler = false;
+  const EIGEN = ["stumm", "hoert"];
+  // Das kennt eine ältere Fassung auf dem anderen Gerät noch nicht. Fehlt es im gemeinsamen Stand, ist es nicht gelöscht
+  const NEU = ["schlaf", "sziel", "vorlauf"];
+  let zugang = null, basis = null, sha = null, etag = null, laeuft = false, nochmal = false, luecke = false, warte = null, meldung = "", fehler = false;
   try { zugang = JSON.parse(localStorage.getItem(ZUGANG)); basis = JSON.parse(localStorage.getItem(BASIS)); } catch {}
 
   // --- Zusammenführen: Was hat sich seit dem letzten gemeinsamen Stand hier getan, was dort?
@@ -33,13 +35,13 @@
       return [...new Set([...M.keys(), ...T.keys()])].map(k => misch(B.get(k), M.get(k), T.get(k), [...weg, k])).filter(x => x !== undefined);
     }
     // Wasser und Ruhe zählen hoch, da gilt beides zusammen
-    if (ZAEHLER.includes(weg[0]) && typeof m === "number" && typeof t === "number") return typeof b === "number" ? Math.max(0, m + t - b) : Math.max(m, t);
+    if (ZAEHLER.includes(weg[0]) && typeof m === "number" && typeof t === "number") return basis ? Math.max(0, m + t - (b || 0)) : Math.max(m, t);
     if (weg[0] === "notes") return m.includes(t) ? m : t.includes(m) ? t : `${t}\n${m}`;
     // Beim allerersten Verbinden gilt der gemeinsame Stand, danach die letzte Änderung auf diesem Gerät
     return b === undefined ? t : m;
   }
   // Auf einem frischen Gerät gibt es nichts zu mischen, auch keine Vorgaben wie die Übungsliste
-  const leer = o => !o.plan.length && !o.own.length && !o.gerichte.length && ["food", "gew", "notes", "water", "ruhe", "train"].every(k => !Object.keys(o[k]).length);
+  const leer = o => !o.plan.length && !o.own.length && !o.gerichte.length && ["food", "gew", "notes", "water", "ruhe", "train", "schlaf"].every(k => !Object.keys(o[k]).length);
   const packe = S => { const o = { ...S }; for (const k of EIGEN) delete o[k]; return JSON.parse(JSON.stringify(o)); };
 
   // --- GitHub
@@ -67,7 +69,7 @@
     let j = await a.json(); const neuSha = j.sha;
     // Große Dateien liefert GitHub nur über einen zweiten Weg
     if (!j.content) { const g = await ruf(`${pfad()}/git/blobs/${j.sha}`); if (!g.ok) throw new Panne(`Der gemeinsame Stand lässt sich nicht lesen (Fehler ${g.status}).`); j = await g.json(); }
-    let dort = null; try { dort = D.pruefe(JSON.parse(ausB64(j.content))); } catch {}
+    let dort = null; try { const roh = JSON.parse(ausB64(j.content)); luecke = false; for (const k of NEU) if (roh[k] === undefined) { luecke = true; if (basis?.[k] !== undefined) roh[k] = basis[k]; } dort = D.pruefe(roh); } catch {}
     if (!dort) throw new Panne(`Die Datei ${DATEI} auf GitHub ist beschädigt. Die Einträge auf diesem Gerät sind sicher.`);
     sha = neuSha; etag = a.headers.get("etag");
     return packe(dort);
@@ -97,7 +99,7 @@
           merke(dort);
         }
         const jetzt = packe(D.S());
-        if (basis && dort !== null && gleich(jetzt, basis)) break;
+        if (basis && dort !== null && gleich(jetzt, basis) && !(dort && luecke)) break;
         if (await schreibe(jetzt)) { if (zugang === mit) merke(jetzt); break; }
         etag = null;
         if (i === 4) throw new Panne("Ein anderes Gerät speichert gerade. Die App versucht es gleich noch einmal.");

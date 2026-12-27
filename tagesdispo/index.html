@@ -60,7 +60,7 @@
 
   <section class="tafel ablauf" aria-labelledby="t-ablauf">
     <h2 class="schild"><img id="t-ablauf" src="bild/s-ablauf.webp" alt="Ablauf" width="300" height="97"></h2>
-    <div class="kopf"><span id="stand"></span><button id="neu" class="knopf">Eintragen</button></div>
+    <div class="kopf"><span id="stand"></span><span class="hebel"><button type="button" id="erzaehlen" class="knopf3">Erzählen</button><button id="neu" class="knopf">Eintragen</button></span></div>
     <div id="plan"></div>
   </section>
 
@@ -125,6 +125,20 @@
 </section>
 
 <section class="station" data-station="ruhe" aria-label="Ruhe">
+  <section class="tafel schlaf" aria-labelledby="t-schlaf">
+    <h2 class="schild"><img id="t-schlaf" src="bild/s-schlaf.webp" alt="Schlaf" width="321" height="93"></h2>
+    <h3 id="sl-titel"></h3>
+    <div class="weckuhr"><div id="sl-uhr" class="walzen" role="img"></div><p id="sl-text"></p></div>
+    <div class="hebel"><button type="button" id="sl-neu" class="knopf"></button><button type="button" id="sl-licht" class="knopf2"></button></div>
+    <p id="sl-abend"></p>
+    <div id="sl-verlauf" class="papier millimeter"></div>
+    <div id="sl-zahlen"></div>
+  </section>
+  <section class="befund papier" aria-labelledby="t-befund">
+    <i class="klammer" aria-hidden="true"></i>
+    <h2 id="t-befund">Was auffällt</h2>
+    <div id="sl-befund"></div>
+  </section>
   <div class="glocke">
     <div class="bullauge" id="auge">
       <div class="tiefe"><i class="licht"></i><canvas id="tiefe-bild" width="600" height="600"></canvas><div class="atem" id="atem"></div></div>
@@ -156,6 +170,12 @@
       <button id="t-rec" class="knopf3">Aufnehmen</button></div>
     <p id="t-status" role="status"></p>
     <div id="h-status"></div>
+    <div class="erzaehlt">
+      <label for="h-text">Oder schreib es auf</label>
+      <textarea id="h-text" rows="3" placeholder="Um elf ins Bett, um sieben aufgewacht. Zum Frühstück drei Eier und zwei Scheiben Toast." autocomplete="off"></textarea>
+      <p class="klein" id="h-hilfe">Am schnellsten geht es mit dem Mikrofon auf deiner Tastatur: antippen und einfach erzählen.</p>
+      <div id="h-funde"></div>
+    </div>
     <div id="aufnahmen"></div>
   </section>
   <section class="notizblatt papier" aria-labelledby="t-notiz">
@@ -220,6 +240,18 @@
   </form>
 </dialog>
 
+<dialog id="d-schlaf" aria-labelledby="ds-nacht">
+  <form method="dialog">
+    <h2 id="ds-nacht" tabindex="-1" autofocus></h2>
+    <div class="zwei"><label>Hingelegt<input id="sl-i" type="time"></label><label>Aufgewacht<input id="sl-a" type="time"></label></div>
+    <p id="sl-aus" class="summe" role="status"></p>
+    <p id="sl-hinweis" role="alert"></p>
+    <fieldset><legend>Bis zum Einschlafen</legend><div id="sl-l" class="wahl"></div></fieldset>
+    <fieldset><legend>Wie erholt bist du?</legend><div id="sl-f" class="wahl"></div></fieldset>
+    <div class="knoepfe"><button type="button" id="sl-weg" class="leicht">Löschen</button><button type="button" data-zu class="leicht">Abbrechen</button><button id="sl-ok" class="knopf">Eintragen</button></div>
+  </form>
+</dialog>
+
 <dialog id="d-automat" aria-labelledby="da-titel">
   <form method="dialog">
     <h2 class="schild"><img id="da-titel" src="bild/s-automat.webp" alt="Automat" width="330" height="93"></h2>
@@ -231,7 +263,7 @@
       <button type="button" id="a-neu" class="knopf2">In den Automaten legen</button>
     </details>
     <details id="a-alt"><summary>Schon eingelöst</summary><div id="a-kauf"></div></details>
-    <p class="klein">So verdienst du Münzen: 10 für jeden erledigten Punkt im Ablauf, 20 für ein Training, 10 für eine Tauchfahrt in der Ruhe und 2 für jeden halben Liter Wasser, bis 10 am Tag. Wenn du zunehmen willst, gibt es 10 für jeden Tag mit erreichtem Kalorienziel.</p>
+    <p class="klein">So verdienst du Münzen: 10 für jeden erledigten Punkt im Ablauf, 20 für ein Training, 10 für eine Tauchfahrt in der Ruhe, 5 für jede eingetragene Nacht und 2 für jeden halben Liter Wasser, bis 10 am Tag. Wenn du zunehmen willst, gibt es 10 für jeden Tag mit erreichtem Kalorienziel.</p>
     <div class="knoepfe"><button class="knopf">Fertig</button></div>
   </form>
 </dialog>
@@ -320,7 +352,9 @@
     <h2 id="dm-titel" tabindex="-1" autofocus>Einstellungen</h2>
     <div class="zwei"><label>Tagesziel in kcal<input id="z-ziel" inputmode="numeric" autocomplete="off" placeholder="kann leer bleiben"></label>
     <label>Eiweiß am Tag in g<input id="z-eiweiss" inputmode="numeric" autocomplete="off" placeholder="kann leer bleiben"></label></div>
-    <label>Wasserziel in Litern<input id="z-wasser" inputmode="decimal" autocomplete="off"></label>
+    <div class="zwei"><label>Wasserziel in Litern<input id="z-wasser" inputmode="decimal" autocomplete="off"></label>
+    <label>Schlafziel in Stunden<input id="z-schlaf" inputmode="decimal" autocomplete="off"></label></div>
+    <label>Minuten vom Aufwachen bis zum ersten Punkt im Ablauf<input id="z-vorlauf" inputmode="numeric" autocomplete="off"></label>
     <label class="schalter"><input id="z-ton" type="checkbox"><span>Geräusche und Tonbandklang</span></label>
     <h3>Mehrere Geräte</h3>
     <div id="abgleich"></div>
@@ -338,12 +372,14 @@
 
 <script src="lebensmittel.js"></script>
 <script src="rechner.js"></script>
+<script src="melder.js"></script>
 <script src="klang.js"></script>
 <script src="app.js"></script>
 <script src="scanner.js"></script>
 <script src="automat.js"></script>
 <script src="koerper.js"></script>
 <script src="ruhe.js"></script>
+<script src="schlaf.js"></script>
 <script src="hoeren.js"></script>
 <script src="abgleich.js"></script>
 </body>

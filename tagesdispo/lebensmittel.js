@@ -266,6 +266,57 @@ Glühwein|105|Tasse:200,Becher:200|Punsch|0.1/10/0
 Aperol Spritz|75|Glas:250|Spritz|0.1/8/0
 Schnaps|230|Glas:20|Wodka,Korn,Rum,Gin,Whisky|0/0/0
 Gin Tonic|75|Glas:250|Longdrink,Cocktail|0/5/0
+Shakshuka|90|Portion:350||5/7/5
+Quiche|260|Stück:180|Quiche Lorraine|9/18/17
+Maultaschen|200|Stück:60,Portion:240||9/24/7.5
+Pad Thai|160|Portion:400||7/22/5
+Gyros|210|Portion:200|Souvlaki,Schawarma,Shawarma|19/3/14
+Gyros Teller|190|Teller:500||9/18/9
+Köfte|230|Stück:40|Cevapcici,Hackbällchen,Köttbullar|17/6/15
+Börek|300|Stück:150||10/28/16.5
+Pide|250|Portion:350||11/30/9.5
+Schweinebraten|210|Portion:180|Krustenbraten|26/1/11
+Königsberger Klopse|150|Portion:350||9/7/9.5
+Labskaus|120|Portion:350||7/10/5.5
+Grünkohl mit Wurst|140|Portion:450|Grünkohl mit Pinkel,Grünkohl mit Kassler|7/7/9.5
+Grünkohl|60|Portion:250||4/5/2.5
+Fish and Chips|220|Portion:400|Backfisch mit Pommes|9/22/10.5
+Backfisch|230|Portion:170|Kibbeling|14/14/13
+Matjes|270|Stück:80|Hering|16/0/23
+Crêpe|220|Stück:120|Crepe|7/30/8
+Kaiserschmarrn|230|Portion:300||7/33/8
+Grießbrei|115|Portion:250||4/18/3
+Ofenkartoffel|95|Stück:250|Folienkartoffel|2.5/18/1.2
+Ofengemüse|80|Portion:250|Grillgemüse,Gegrilltes Gemüse|2/9/4
+Reispfanne|140|Portion:350||6/20/4
+Nudelpfanne|150|Portion:350||6/21/4.5
+Butter Chicken|150|Portion:350|Chicken Tikka Masala|11/6/9
+Dal|110|Portion:350|Linsencurry,Dhal|6/14/3
+Pho|50|Schüssel:500,Portion:500|Pho Bo,Pho Suppe|4/6/1
+Misosuppe|35|Schüssel:250,Portion:250|Miso-Suppe|2.5/4/1
+Hühnersuppe|45|Teller:350|Hühnerbrühe|4/4/1.5
+Gulaschsuppe|70|Teller:350||6/5/3
+Eintopf|75|Teller:400|Erbseneintopf,Bohneneintopf|5/9/2
+Bowl|140|Portion:450|Buddha Bowl|7/17/5
+Poke Bowl|145|Portion:450|Poké Bowl|9/19/4
+Quesadilla|270|Portion:220||12/24/14
+Panini|250|Stück:200|Focaccia|11/29/10
+Club Sandwich|230|Stück:280||13/20/11
+Rinderfilet|155|Stück:180|Filet|28/0/5
+Garnelenpfanne|110|Portion:300|Scampi|13/4/4.5
+Studentenfutter|480|Handvoll:40|Trail Mix|14/35/30
+Trockenfrüchte|270|Handvoll:40|Dörrobst|3/60/0.6
+Proteinpudding|75|Becher:200|High Protein Pudding|10/6/1.5
+Kefir|60|Glas:200||3.4/4/3.4
+Buttermilch|37|Glas:250||3.4/4/0.5
+Ayran|38|Glas:250||2/2.7/2
+Kokosmilch|190|Portion:100||1.8/3/19
+Espresso|3|Tasse:40|Espressi|0.2/0.3/0.1
+Flat White|45|Tasse:180||2.5/3.5/2.2
+Mate|20|Flasche:500|Club Mate,Mate-Tee|0/5/0
+Kakaopulver|370|EL:10|Kaba,Nesquik|6/78/3
+Ahornsirup|265|EL:15||0/67/0
+Granola|450|Portion:50|Knuspermüsli|9/62/18
 `.trim().split("\n").map(z => {
   const [n, k, u, a, w] = z.split("|"), [e, c, f] = w.split("/").map(Number);
   return { n, k: +k, u: u.split(",").map(x => { const [e, g] = x.split(":"); return [e, +g]; }), a: a ? a.split(",") : [], w: { e, k: c, f } };

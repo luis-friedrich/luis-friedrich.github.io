@@ -1,7 +1,7 @@
 // Hält die App offline bereit: sofort aus dem Speicher, im Hintergrund wird die neue Fassung geholt.
-const LAGER = "tagesdispo-4";
+const LAGER = "tagesdispo-5";
 const DATEIEN = [
-  "./", "app.css", "lebensmittel.js", "rechner.js", "klang.js", "app.js", "scanner.js", "automat.js", "koerper.js", "ruhe.js", "hoeren.js",
+  "./", "app.css", "lebensmittel.js", "rechner.js", "melder.js", "klang.js", "app.js", "scanner.js", "automat.js", "koerper.js", "ruhe.js", "schlaf.js", "hoeren.js",
   "abgleich.js", "hoer-arbeiter.js", "jost.woff2", "limelight.woff2", "schreibmaschine.woff2", "manifest.webmanifest", "icon-180.png",
   "icon-512.png", "zxing.js", "zxing_reader.wasm",
   "bild/bullauge.webp", "bild/gang-gelb.webp", "bild/gang-gruen.webp", "bild/faecher.webp", "bild/fenster.webp", "bild/geraet.webp",
@@ -9,7 +9,7 @@ const DATEIEN = [
   "bild/m-buch-0.webp", "bild/m-buch-1.webp", "bild/m-essen-0.webp", "bild/m-essen-1.webp", "bild/m-heute-0.webp", "bild/m-heute-1.webp",
   "bild/m-koerper-0.webp", "bild/m-koerper-1.webp", "bild/m-ruhe-0.webp", "bild/m-ruhe-1.webp", "bild/muenze.webp", "bild/papier.webp",
   "bild/rad.webp", "bild/roehre.webp", "bild/s-ablauf.webp", "bild/s-archiv.webp", "bild/s-automat.webp", "bild/s-essen.webp", "bild/s-gewicht.webp",
-  "bild/s-kino.webp", "bild/s-nachschub.webp", "bild/s-tagebuch.webp", "bild/s-training.webp", "bild/s-woche.webp", "bild/schacht.webp",
+  "bild/s-kino.webp", "bild/s-nachschub.webp", "bild/s-schlaf.webp", "bild/s-tagebuch.webp", "bild/s-training.webp", "bild/s-woche.webp", "bild/schacht.webp",
   "bild/spule.webp", "bild/stadt.webp", "bild/tafel.webp", "bild/tuer.webp", "bild/uhr.webp", "bild/wand.webp", "bild/zeiger.webp",
   "ton/ansager-arm.mp3", "ton/ansager-auf.mp3", "ton/ansager-kauf.mp3", "ton/automat.mp3", "ton/band.mp3", "ton/bandito-auf.mp3",
   "ton/bandito-dazu.mp3", "ton/bandito-ziel.mp3", "ton/gitarre.mp3", "ton/gong.mp3", "ton/meer.mp3", "ton/orgel.mp3", "ton/schott.mp3",

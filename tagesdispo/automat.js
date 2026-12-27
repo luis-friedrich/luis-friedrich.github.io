@@ -58,12 +58,15 @@
     const ei = tage.map(t => da(t) ? D.makro(D.essen(t).filter(e => e.eaten), "e") : 0).filter(x => x > 0), eiweiss = ei.length ? sum(ei) / ei.length : 0;
     const gew = tage.filter(t => S.gew[t]), sport = tage.filter(t => S.train[t]).length, saetze = sum(tage.flatMap(t => Object.values(S.train[t] || {}).map(l => l.length))), ruhe = sum(tage.map(t => S.ruhe[t] || 0));
     const kg = x => x.toLocaleString("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 1 }), waage = gew.length ? gew.length > 1 ? `Gewicht von ${kg(S.gew[gew[0]])} auf ${kg(S.gew[gew[gew.length - 1]])} kg` : `Gewicht ${kg(S.gew[gew[0]])} kg` : "";
+    const schlaf = tage.map(t => da(t) ? (Schlaf.dauer(S.schlaf[t] || {}) || 0) / 60 : 0), nacht = schlaf.filter(Boolean);
     $("b-inhalt").replaceChildren(
       diagramm("Kalorien", k, S.goal, "var(--rot)", x => nf.format(x), "kcal"),
       diagramm("Wasser", w, S.wgoal, "#2b9be6", liter, "l"),
+      ...(schlaf.some(Boolean) ? [diagramm("Schlaf", schlaf, S.sziel / 60, "#3aa893", x => x.toLocaleString("de-DE", { maximumFractionDigits: 1 }), "Std.")] : []),
       h("ul", { class: "fazit" },
         h("li", {}, mit.length ? `Im Schnitt ${nf.format(sum(mit) / mit.length)} kcal an ${mit.length} ${mit.length === 1 ? "Tag" : "Tagen"} mit Einträgen` : "Noch kein Essen eingetragen"),
         eiweiss ? h("li", {}, `Im Schnitt ${nf.format(eiweiss)} g Eiweiß${S.pgoal ? `, dein Ziel sind ${nf.format(S.pgoal)} g` : ""}`) : null,
+        nacht.length ? h("li", {}, `Im Schnitt ${Schlaf.lang(sum(nacht) / nacht.length * 60)} Schlaf in ${nacht.length} ${nacht.length === 1 ? "Nacht" : "Nächten"}`) : null,
         waage ? h("li", {}, waage) : null,
         sport ? h("li", {}, `${sport} ${sport === 1 ? "Training" : "Trainings"} mit ${saetze} Sätzen`) : null,
         ruhe ? h("li", {}, `${Math.max(1, Math.round(ruhe / 60))} Minuten Ruhe`) : null,
