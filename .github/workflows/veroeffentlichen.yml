@@ -19,7 +19,7 @@ concurrency:
 
 jobs:
   veroeffentlichen:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04-arm
     timeout-minutes: 15
     environment:
       name: github-pages
