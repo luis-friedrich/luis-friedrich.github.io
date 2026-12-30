@@ -50,7 +50,7 @@
     <p class="job">Produktionsassistenz, Runner und KI-Film. Hamburg.</p>
     <div class="buchen">
       <p>Buchbar für einzelne Drehtage oder ganze Produktionen.</p>
-      <p><a href="tel:+4917621556517">Anrufen<span>: 0176 215 565 17</span></a> <a href="mailto:luisfriedrich01@gmail.com">Mail schreiben</a></p>
+      <p><a href="tel:+4917621556517">Anrufen<span>: 0176 215 565 17</span></a> <a href="mailto:luisfriedrich01@gmail.com">Mail schreiben</a> <a href="https://www.instagram.com/luis_creatives/" target="_blank" rel="noopener">Instagram</a></p>
     </div>
     <p class="untertitel" id="untertitel">Hallo, ich bin Luis aus Hamburg. Den Mafioso spiele ich selbst.</p>
     <button id="halt" type="button" hidden>Anhalten</button>
@@ -112,7 +112,7 @@
   </div>
 </section>
 
-<!-- 3. Der Filmstreifen läuft von selbst und lässt sich ziehen -->
+<!-- 3. Der ganze Kurzfilm, darunter der Filmstreifen, der von selbst läuft und sich ziehen lässt -->
 <section class="film" id="film">
   <canvas class="schein" id="schein" width="32" height="18" aria-hidden="true"></canvas>
   <div class="titel">
@@ -122,8 +122,12 @@
     </div>
     <div>
       <p>Ein italienischer Mafioso soll in Seoul etwas für seinen Boss abholen. Der Fischhändler versteht kein Wort.</p>
-      <p class="leise">Kurzfilm, 2026, gerade in Postproduktion. Den Mafioso spiele ich selbst. Die Szenen sind echt gespielt und gedreht, Figuren und Welt habe ich danach mit KI verwandelt.</p>
+      <p class="leise">Kurzfilm, 2026, gut eine Minute, mit englischen Untertiteln. Den Mafioso spiele ich selbst. Die Szenen sind echt gespielt und gedreht, Figuren, Stimmen und Welt habe ich danach mit KI verwandelt.</p>
     </div>
+  </div>
+  <div class="leinwand kino">
+    <video id="kurzfilm" playsinline preload="none" poster="medien/film.jpg" src="medien/film.mp4" controls aria-label="Der ganze Kurzfilm Communication Difficulties, 65 Sekunden, mit Ton und englischen Untertiteln"></video>
+    <button id="filmstart" class="schild" type="button" hidden>Film ansehen</button>
   </div>
   <div class="fenster" id="fenster" tabindex="0" role="region" aria-label="Szenen aus dem Kurzfilm, mit den Pfeiltasten verschiebbar">
     <div class="spur" id="spur">
@@ -138,6 +142,20 @@
   <div class="griffe">
     <button id="drehzeigen" class="schild" type="button" aria-pressed="false" hidden>Ohne KI ansehen</button>
     <button id="ruhe" type="button" hidden>Anhalten</button>
+  </div>
+</section>
+
+<!-- Zweites KI-Beispiel: Werbespot ohne Marke -->
+<section class="spot" id="spot">
+  <div class="leinwand">
+    <video id="pasta" playsinline preload="none" poster="medien/pasta.jpg" src="medien/pasta.mp4" controls aria-label="Werbespot mit Pasta, 20 Sekunden, mit Ton"></video>
+    <button id="pastastart" class="schild" type="button" hidden>Abspielen</button>
+  </div>
+  <div>
+    <p class="dachzeile">Mein KI-Werbespot</p>
+    <h2>Zwanzig Sekunden Pasta</h2>
+    <p>Beim Kurzfilm stand ich selbst vor der Kamera. Hier ist kein einziges Bild gedreht, Käse und Nudeln kommen komplett aus der KI.</p>
+    <p class="leise">Werbespot ohne Marke, 2026, mit Ton.</p>
   </div>
 </section>
 
@@ -179,7 +197,7 @@
   <div class="ruf">
     <h2>Noch jemanden fürs Set gesucht?</h2>
     <p class="satz">Ruft an, ich gehe selbst ran.</p>
-    <p class="wege"><a href="tel:+4917621556517">0176 215 565 17</a> <a href="mailto:luisfriedrich01@gmail.com">luisfriedrich01@gmail.com</a></p>
+    <p class="wege"><a href="tel:+4917621556517">0176 215 565 17</a> <a href="mailto:luisfriedrich01@gmail.com">luisfriedrich01@gmail.com</a> <a href="https://www.instagram.com/luis_creatives/" target="_blank" rel="noopener">Instagram</a></p>
     <p class="merken"><a href="luis-friedrich.vcf">Kontakt speichern</a></p>
   </div>
   <p class="klein"><a href="impressum.html">Impressum und Datenschutz</a>

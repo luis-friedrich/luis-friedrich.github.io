@@ -62,7 +62,7 @@ h1{position:absolute;z-index:2;left:0;right:0;bottom:calc(14.5svh + 3rem);paddin
 
 /* 3 Film */
 .film{position:relative;overflow:hidden;padding:13svh 0 9svh}
-.schein{position:absolute;inset:-20%;width:140%;height:140%;filter:blur(70px) saturate(1.5);opacity:.5}
+.schein{position:absolute;left:-20%;bottom:-20svh;width:140%;height:150svh;filter:blur(70px) saturate(1.5);opacity:.5}
 html:not(.bewegt) .schein{display:none}
 .titel{position:relative;display:grid;grid-template-columns:auto minmax(0,30rem);justify-content:space-between;align-items:end;gap:1.5rem 4vw;padding:0 var(--rand);margin-bottom:5svh}
 .titel h2{font-size:clamp(3rem,7.4vw,8.5rem);line-height:.88;max-width:6.5em}
@@ -75,8 +75,19 @@ html:not(.bewegt) .schein{display:none}
 .spur{display:flex;align-items:center;height:var(--hoehe);width:max-content}
 .film figure{position:relative;height:calc(var(--hoehe)*var(--h)/100);aspect-ratio:16/9;margin-right:clamp(1rem,3vw,4rem);translate:0 calc(var(--y)*1%);flex:none;overflow:hidden;will-change:transform}
 .film figure:has(+.dran){margin-right:4px}
-.film video{width:112%;max-width:none;height:100%;object-fit:cover;background:#000;transform:translateX(var(--p,-5%));pointer-events:none}
+.film figure video{width:112%;max-width:none;height:100%;object-fit:cover;background:#000;transform:translateX(var(--p,-5%));pointer-events:none}
 figcaption{position:absolute;inset:auto 1rem 5%;font-size:clamp(1.3rem,2.4vw,2.5rem)}
+
+.kino{width:min(100% - 2*var(--rand),74svh*16/9);margin:0 auto 9svh}
+
+/* Werbespot */
+.spot{display:grid;grid-template-columns:minmax(0,58vw) minmax(0,1fr);gap:1.5rem 5vw;align-items:end;padding:5svh var(--rand) 11svh}
+.spot h2{font-size:clamp(2.6rem,4.7vw,5.4rem);line-height:.95;margin-bottom:1.4rem}
+.spot p+p{margin-top:.8rem}
+.spot p:not(.dachzeile){max-width:30rem}
+.leinwand{position:relative;aspect-ratio:16/9;outline:1px solid #c9a56a99;outline-offset:7px}
+.leinwand video{width:100%;height:100%;background:#000}
+.leinwand button{position:absolute;left:50%;bottom:1.1rem;translate:-50% 0;min-width:9.2rem}
 
 /* 4 Schnitt */
 .schnitt{display:grid;grid-template-columns:1fr auto;grid-template-rows:1fr auto;gap:3vh 6vw;padding:12svh var(--rand) 11svh;align-items:end}
@@ -146,7 +157,12 @@ figcaption{position:absolute;inset:auto 1rem 5%;font-size:clamp(1.3rem,2.4vw,2.5
   .film figure{aspect-ratio:4/5}
   .titel{grid-template-columns:1fr}
   .titel h2{font-size:13.4vw}
+  .kino{width:100%;outline:0;margin-bottom:7svh}
+  .kino button{bottom:.3rem}
   #halt{bottom:.4rem}
+  .spot{grid-template-columns:1fr;padding:2svh var(--rand) 9svh}
+  .spot>.leinwand{margin:0 calc(var(--rand)*-1);outline:0}
+  .spot h2{font-size:11.5vw}
   .schnitt h2{font-size:27vw}
   .schnitt{grid-template-columns:1fr;grid-template-rows:none}
   .monitor{height:auto;width:min(72vw,20rem);margin:auto}
@@ -235,6 +251,8 @@ h1.metall{bottom:calc(14.5svh + 3rem + var(--plus))}
   .job{bottom:calc(17.5svh + var(--plus))}
   .buchen{bottom:17.5svh;font-size:min(4.2vw,1.3rem)}
   .buchen span{display:none}
+  .buchen p+p{gap:min(2vw,.8rem)}
+  .buchen a{padding:0 min(3.6vw,1.3rem)}
 }
 
 /* Filmstreifen anhalten */

@@ -2,13 +2,13 @@ const $ = (s) => document.getElementById(s);
 const bewegt = document.documentElement.classList.contains("bewegt");
 const klemme = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 /* Schleifen nur abspielen, solange sie zu sehen sind */
-let steht = false;
+let steht = false, kino = false;
 const zuSehen = new Set();
 const sicht = new IntersectionObserver((es) => es.forEach(({ target: v, isIntersecting: da }) => {
   if (da) zuSehen.add(v); else zuSehen.delete(v);
-  if (da && bewegt && !steht) v.play().catch(() => {}); else v.pause();
+  if (da && bewegt && !steht && !kino) v.play().catch(() => {}); else v.pause();
 }), { rootMargin: "0px 25% 0px 25%" });
-document.querySelectorAll(".film video").forEach((v) => sicht.observe(v));
+document.querySelectorAll(".film figure video").forEach((v) => sicht.observe(v));
 
 /* Doppelbild: links der Film, rechts dieselbe Sekunde ohne KI, Luis freigestellt. Beide liegen in einem Video
    (Computer übereinander, Handy nebeneinander), ein Canvas zeichnet sie links und rechts der Linie.
@@ -155,7 +155,7 @@ function streifen(dt) {
     ort += s; gleiten -= s; schwung = 0;
     if (Math.abs(gleiten) < 0.5) gleiten = 0;
   } else if (!zieht) {
-    const ziel = ruht || steht || beimDreh ? 0 : innerWidth * 0.035;
+    const ziel = ruht || steht || kino || beimDreh ? 0 : innerWidth * 0.035;
     schwung += (ziel - schwung) * (1 - Math.exp(-dt * 2.6));
     if (!ziel && Math.abs(schwung) < 1) schwung = 0;
     ort += schwung * dt;
@@ -306,6 +306,21 @@ if (bewegt) {
   const ruhig = (n) => { requestAnimationFrame(ruhig); const dt = Math.min(0.05, (n - v) / 1000); v = n; startbild.takt(dt); anrufbild.takt(dt); };
   requestAnimationFrame(ruhig);
 }
+
+/* Kurzfilm und Werbespot: eigener Startknopf, danach die normale Steuerung */
+const kurzfilm = $("kurzfilm"), pasta = $("pasta");
+[[kurzfilm, $("filmstart")], [pasta, $("pastastart")]].forEach(([v, k]) => {
+  v.controls = false; k.hidden = false;
+  k.addEventListener("click", () => { k.hidden = true; v.controls = true; v.focus({ preventScroll: true }); v.play(); });
+});
+/* Es läuft immer nur ein Film mit Ton */
+const mitTon = [kurzfilm, pasta, $("reel")];
+mitTon.forEach((v) => v.addEventListener("play", () => mitTon.forEach((a) => { if (a !== v) a.pause(); })));
+/* Solange der Kurzfilm läuft, steht der Filmstreifen darunter still */
+["play", "pause"].forEach((was) => kurzfilm.addEventListener(was, () => {
+  kino = was === "play";
+  if (bewegt) zuSehen.forEach((v) => { if (kino || steht) v.pause(); else v.play().catch(() => {}); });
+}));
 
 /* 4 Timeline */
 const reel = $("reel"), knopf = $("abspielen"), zeit = $("timeline"), kopf = $("kopf"), stelle = $("stelle"), clips = $("clips"), ton = $("ton");
